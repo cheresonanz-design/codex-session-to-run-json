@@ -87,4 +87,10 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 
 Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
 
+### Wann lohnt sich die zusätzliche Prüfung?
+
+Für eine einzelne Notiz genügt meist ein Blick in die Datei. Bei vielen Dateien kann ein automatischer Abgleich helfen. In der Übung lässt sich die Datei öffnen, enthält aber `24` statt `42`. Damit der Prüfer den Unterschied erkennt, braucht er den vorher festgelegten SHA-256-Wert der erwarteten Datei.
+
+Wir bieten [Agent Run Audit auf Payhip](https://payhip.com/b/hwcBJ) für **einmalig 19 EUR** zur persönlichen, nicht gewerblichen Nutzung an. Das Paket prüft eine vorbereitete JSON-Datei und ihre Dateiverweise lokal mit Node.js ab Version 20. Die fachliche Bewertung übernehmen Sie selbst. Der kostenlose Konverter funktioniert unabhängig davon.
+
 [Impressum](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/impressum) · [Datenschutz](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/datenschutz)
