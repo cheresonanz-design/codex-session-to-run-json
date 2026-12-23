@@ -1,0 +1,86 @@
+# Codex session JSONL to run.json
+
+Turn one completed step from a saved Codex session into a small record you can inspect. The offline HTML file reads the recorded times and model label. You describe the task, decide whether it worked and can add a relative file path.
+
+**[Download the offline helper (ZIP, 7 KB)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-1.0.zip)** · [Check your format without uploading a log](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check) · [Deutsch](#deutsch)
+
+Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
+
+## Try it with fictional data
+
+1. Unzip the download or save [codex-jsonl-1.0.html](codex-jsonl-1.0.html) using **Download raw file** on GitHub. Open it locally in a browser. Use **English** if the page opens in German. Select the example again after changing the language to refresh its task text.
+2. Select **Try a fictional turn**, then **Create preview**. Two details to check are the three-minute interval and the model label `example-model`.
+3. Select **Save JSON** to download `fictional-run.json`. The built-in example references `evidence/result.txt`. It never creates or verifies that file.
+
+These are the three records in the example. All three use the same turn ID.
+
+```jsonl
+{"type":"event_msg","timestamp":"2026-12-01T10:00:00Z","payload":{"type":"task_started","turn_id":"example"}}
+{"type":"turn_context","timestamp":"2026-12-01T10:00:01Z","payload":{"turn_id":"example","model":"example-model"}}
+{"type":"event_msg","timestamp":"2026-12-01T10:03:00Z","payload":{"type":"task_complete","turn_id":"example"}}
+```
+
+With the default English example values, the preview contains this record.
+
+```json
+{
+  "schema_version": "1.0",
+  "run_id": "fictional-local-turn-1",
+  "started_at": "2026-12-01T10:00:00.000Z",
+  "ended_at": "2026-12-01T10:03:00.000Z",
+  "agents": [
+    {
+      "id": "agent-1",
+      "task": "Export a fictional note",
+      "reported_model": "example-model",
+      "status": "succeeded",
+      "started_at": "2026-12-01T10:00:00.000Z",
+      "ended_at": "2026-12-01T10:03:00.000Z",
+      "evidence": [{ "path": "evidence/result.txt" }]
+    }
+  ]
+}
+```
+
+## Which JSONL do you have?
+
+| What you see | Next step |
+|---|---|
+| A saved session with `event_msg` and `turn_context` | Check for one start, a consistent model context and one finish for the same `payload.turn_id`, in that order. |
+| A stream from `codex exec --json` with `thread.started` or `item.completed` | Use the [command and CSV exercise](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). The converter expects the saved session format. |
+| Missing end, conflicting models, an abort or multiple agents | Review the underlying work separately. A completion event alone does not establish success. |
+
+## Work with your own session
+
+Keep the original and the exported record private, outside your checkout. Session files can contain prompts, local paths and secrets. **Never paste a log into an issue, a form or a chat.**
+
+Open the HTML file from disk with a `file:` URL. Choose a copy of a completed single-agent session. Only confirm the agent and model if you can establish them. Leave the outcome unresolved if you cannot verify it. Each export uses one turn. Use a neutral task description and a relative path without names or secrets. Check the preview and save your own `run.json` in a separate folder so it cannot overwrite another record.
+
+- Use UTF-8 and one object per line. Version 1.0 accepts up to 16 MiB, 100,000 lines including empty lines, and 5,000 distinct recognized turn IDs.
+- The recorded timestamps need a time zone and can have up to three fractional digits. The displayed times are UTC.
+- Selecting the example in the interface marks its output as fictional. Imported files are treated as user input, even if they contain example data.
+- A model label comes from the session. A result comes from your assessment. The helper does not establish model identity, inspect evidence files or determine whether the output meets your requirements.
+
+## Reproduce the checks
+
+With Node.js 20 or later, run `node --test test.mjs` in the repository folder. Only the local helper and the fictional examples in this README are used. No package installation is needed. The test compares the actual example with the record above and checks rejected inputs.
+
+The SHA-256 of the HTML file for version 1.0 is `c0e6dbeeb4090d18dcf45803bd35660c25773130d8f5c84bc75a55e41ef1e620`.
+
+## Check a file reference
+
+[Compare two fictional reports for free](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en). One report has a missing file. The other shows what changes when it becomes readable.
+
+We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EUR once** for personal, non-commercial use. That separate local checker uses Node.js 20 or later and checks a prepared record and its file references. It cannot judge the contents of your work. The free converter above works independently.
+
+## Deutsch
+
+**Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
+
+1. [ZIP herunterladen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
+2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
+3. Über **JSON speichern** erhalten Sie `fictional-run.json`. Für eigene Daten verwenden Sie eine Kopie einer abgeschlossenen Sitzung mit nur einem Agenten. Verwenden Sie keine vertraulichen Angaben in der Aufgabe oder im Dateipfad. Bewahren Sie Protokoll und Export außerhalb des Repositorys auf. Geben Sie die Dateien niemals öffentlich weiter.
+
+Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
+
+[Impressum](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/impressum) · [Datenschutz](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/datenschutz)

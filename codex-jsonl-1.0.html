@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dKrwm/YeNryKU/VHnLV4yOjcIVvjNyCNRNhxhAOZzaI='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex JSONL → run.json · Offline 1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 70px;max-width:760px;background:#f4f4ef;color:#172e32;font:17px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}header{font-weight:680;letter-spacing:.07em;color:#145545;font-size:14px}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.03em}h2{font-size:1.2em;margin:0 0 12px}
+section{margin:18px 0;padding:clamp(14px,4vw,25px);background:white;border:1px solid #cdd9d4;border-radius:12px}label,summary{display:block;font-weight:650;margin-top:12px}summary{cursor:pointer;text-decoration:underline}button,input,select,a{font:inherit;max-width:100%;padding:10px;border:1px solid #647c78;border-radius:7px;background:white;color:inherit}input,select{width:100%;margin:5px 0 8px}input[type=checkbox]{width:1.2em;height:1.2em;vertical-align:middle;accent-color:#075943}button,a{cursor:pointer;font-weight:640}button.primary,a{color:white;background:#075943;display:inline-block;padding:11px 18px}[hidden]{display:none!important}small,.hint{display:block;font-size:.94rem;color:#3e5759}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3ee;font-size:14px;padding:12px;border-radius:7px}output{display:block;color:#154840;font-weight:630}#msg:empty{display:none}#msg{padding:10px;border-left:4px solid #146952;background:#e6f4f1}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ba6309;outline-offset:3px}
+</style></head>
+<body>
+<header><span>AGENT RUN AUDIT · OFFLINE 1.0</span><button id="lang" lang="en">English</button></header>
+<main>
+<h1 data-en="One Codex turn → run.json">Ein Codex-Schritt → run.json</h1>
+<p data-en="Prepare one completed turn by a single agent. This helper uses log timestamps and the recorded model name. You describe the task and assess its outcome yourself.">Bereiten Sie einen abgeschlossenen Arbeitsschritt eines einzelnen Agenten vor. Die Hilfe liest die Zeitstempel und die Modellangabe aus dem Protokoll. Sie beschreiben die Aufgabe und bewerten das Ergebnis selbst.</p>
+<noscript>Für die lokale Verarbeitung muss JavaScript aktiviert sein. JavaScript is required.</noscript>
+<section>
+<h2 data-en="1 · Choose a source">1 · Quelle wählen</h2>
+<p class="hint" data-en="Use the built-in example first. For your own data, open the extracted HTML file locally, then choose a copy of one finished Codex session. No upload. Never share raw logs.">Probieren Sie zuerst das eingebaute Beispiel. Für eigene Daten öffnen Sie die entpackte HTML-Datei lokal und wählen die Kopie einer abgeschlossenen Codex-Sitzung. Kein Upload. Geben Sie Rohprotokolle niemals weiter.</p>
+<div class="row"><button id="sample" data-en="Try a fictional turn">Fiktiven Schritt testen</button><button id="reset" data-en="Clear entries">Eingaben leeren</button></div>
+<div id="local" hidden><label for="file" data-en="Session file · .jsonl, UTF-8, up to 16 MiB">Sitzungsdatei · .jsonl, UTF-8, bis 16 MiB</label>
+<input id="file" type="file" accept=".jsonl" autocomplete="off"></div>
+<p id="closed" data-en="File selection is available only in the extracted offline HTML file.">Die Dateiauswahl ist nur in der lokal geöffneten, entpackten HTML-Datei verfügbar.</p>
+<details><summary data-en="Which format works?">Welches Format funktioniert?</summary>
+<p data-en="One JSON object per line. Each eligible turn needs a unique start, a matching model context between start and end, and a completion with a shared turn_id. Model labels must start with gpt- and a number, codex or o followed by a number. The time shown is the event recording time. CLI streams such as codex exec --json, interrupted turns and multi-agent summaries are outside the scope.">Ein JSON-Objekt pro Zeile. Für jeden geeigneten Schritt müssen Start, Modellkontext und Abschluss dieselbe turn_id haben. Der Kontext muss zwischen Start und Abschluss liegen. Erlaubte Modellnamen beginnen mit gpt- und einer Zahl, codex oder o mit Zahl. Angezeigt wird der Zeitpunkt der Protokollierung. CLI-Ausgaben wie codex exec --json, abgebrochene Schritte und Auswertungen mehrerer Agenten sind ausgeschlossen.</p>
+<pre>event_msg → task_started / turn_started
+turn_context → model
+event_msg → task_complete / turn_complete</pre>
+<p data-en="Only complete, unambiguous groups in this file are listed. No prompts, answers, commands or original turn IDs are copied into the output. Check the preview before saving.">Nur vollständige, eindeutige Gruppen in dieser Datei werden angeboten. Die Ausgabe übernimmt keine Prompts, Antworten, Befehle oder ursprünglichen Schritt-IDs. Kontrollieren Sie die Vorschau vor dem Speichern.</p></details>
+</section>
+<output id="msg" role="status" aria-live="polite"></output>
+<section id="record" hidden>
+<h2 data-en="2 · Check the details">2 · Angaben überprüfen</h2>
+<label for="turn" data-en="Completed turn · UTC">Abgeschlossener Schritt · UTC</label><select id="turn" autocomplete="off"></select>
+<p id="facts"></p>
+<p class="hint" data-en="Only use this for one agent. Start and end apply to both the selected turn and its one agent. IDs are local aliases. The model comes from the context and cannot prove which model ran.">Nur für einen Agenten verwenden. Start und Ende gelten für den ausgewählten Schritt und seinen einzigen Agenten. Die IDs sind lokale Kürzel. Die Modellangabe aus dem Kontext belegt keine tatsächliche Modellausführung.</p>
+<label id="confirm-label"><input id="confirm" type="checkbox" autocomplete="off"> <span data-en="I verified this turn had only one agent and its model label contains no private data.">Ich habe geprüft, dass nur ein Agent beteiligt war und die Modellangabe keine privaten Daten enthält.</span></label>
+<label for="task" data-en="Short task description without private details">Kurze Aufgabe ohne private Angaben</label>
+<input id="task" type="text" maxlength="160" spellcheck="false" autocomplete="off">
+<label for="outcome" data-en="What result did you verify?">Welches Ergebnis haben Sie geprüft?</label>
+<select id="outcome" autocomplete="off"><option value="" data-en="Choose only if known">Nur bei bekanntem Ergebnis wählen</option><option value="succeeded" data-en="Succeeded">Erfolgreich</option><option value="failed" data-en="Failed">Fehlgeschlagen</option></select>
+<label for="path" data-en="Optional file path relative to run.json">Optionaler Dateipfad ab dem Ordner der run.json</label>
+<input id="path" type="text" maxlength="220" spellcheck="false" placeholder="evidence/result.txt" autocomplete="off">
+<small data-en="Only enter a relative path you trust. This helper does not read the file. The separate checker can flag missing files. An absent plan or reference hash can lead to warnings.">Nur einen eigenen, vertrauenswürdigen relativen Pfad eintragen. Die Hilfe öffnet diese Datei nicht. Der separate Prüfer kann fehlende Dateien erkennen. Ein fehlender Plan oder Vergleichshash kann Warnungen auslösen.</small>
+<p><button class="primary" id="make" data-en="Create preview">Vorschau erstellen</button></p>
+<output id="issue" role="status"></output>
+<div id="out" hidden><pre id="preview" tabindex="0"></pre><a id="save" download="run.json" data-en="Save JSON">JSON speichern</a>
+<p data-en="Keep the file private. Place it next to the evidence folder before using Agent Run Audit 0.2.3. The download stays on your device after clearing this page.">Behalten Sie die Datei für sich. Legen Sie sie vor der Prüfung mit Agent Run Audit 0.2.3 neben den Nachweisordner. Bereits gespeicherte Dateien bleiben beim Leeren dieser Seite auf Ihrem Gerät.</p></div>
+</section>
+<p class="hint" data-en="Independent free helper for personal use. No account or installed checker required. Close this file when finished.">Eigenständige kostenlose Hilfe für den persönlichen Gebrauch. Kein Konto und kein installierter Prüfer erforderlich. Schließen Sie die Datei nach dem Gebrauch.</p>
+</main>
+<script>
+'use strict';
+function timestamp(t) {
+  if(typeof t!=='string'||!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(t))return null;
+  const day=t.slice(0,10),ms=Date.parse(t);
+  return Number.isFinite(ms)&&new Date(day).toISOString().slice(0,10)===day ? new Date(ms).toISOString() : null;
+}
+function extract(text) {
+  const turns=new Map();
+  let n=0;
+  for(const line of text.split('\n')){
+    if(++n>100000)throw Error('limit');
+    if(!line.trim())continue;
+    const o=JSON.parse(line);
+    if(!o||Array.isArray(o)||typeof o!=='object')throw Error('format');
+    const p=o.payload;
+    if(!p||typeof p!=='object'||!['event_msg','turn_context'].includes(o.type))continue;
+    const kind=o.type==='turn_context'?'context':
+      ['task_started','turn_started'].includes(p.type)?'start':
+      ['task_complete','turn_complete'].includes(p.type)?'end':
+      ['turn_aborted','task_aborted'].includes(p.type)?'abort':null;
+    if(!kind)continue;
+    const id=p.turn_id;
+    if(typeof id!=='string'||!/^[\w.-]{1,128}$/.test(id))throw Error('id');
+    if(!turns.has(id))turns.set(id,{});
+    const v=turns.get(id);
+    if(turns.size>5000)throw Error('limit');
+    if(kind==='context'){
+      const t=timestamp(o.timestamp);
+      if(!v.start||v.end||!t||t<v.start||typeof p.model!=='string'||!/^(?:gpt-\d|codex(?:-|$)|o\d|example-model$)[a-z0-9._-]{0,48}$/i.test(p.model)||v.model&&v.model!==p.model)v.skip=true;
+      else {v.model=p.model;if(!v.context||t>v.context)v.context=t;}
+    }else if(kind==='abort'||v[kind])v.skip=true;
+    else {
+      const t=timestamp(o.timestamp);
+      if(!t||kind==='end'&&(!v.start||t<v.start||t<v.context))v.skip=true;
+      else v[kind]=t;
+    }
+  }
+  return [...turns.values()].filter(v=>!v.skip&&v.start&&v.end&&v.model);
+}
+function makeRecord(v,no,task,status,path,sample){
+  if(!task.trim()||task.length>160||!['succeeded','failed'].includes(status))return null;
+  path=path.trim().replace(/\\/g,'/');
+  if(path&&(path.length>220||path.split('/').some(s=>!s||/[. ]$|[<>:"|?*\x00-\x1f]|^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(s))))return null;
+  const times={started_at:v.start,ended_at:v.end};
+  const agent={id:'agent-1',task:task.trim(),reported_model:v.model,status,...times};
+  if(path)agent.evidence=[{path}];
+  return {schema_version:'1.0',run_id:(sample?'fictional-':'')+'local-turn-'+no,...times,agents:[agent]};
+}
+const example=[
+ {type:'event_msg',timestamp:'2026-12-01T10:00:00Z',payload:{type:'task_started',turn_id:'example'}},
+ {type:'turn_context',timestamp:'2026-12-01T10:00:01Z',payload:{turn_id:'example',model:'example-model'}},
+ {type:'event_msg',timestamp:'2026-12-01T10:03:00Z',payload:{type:'task_complete',turn_id:'example'}}
+].map(row=>JSON.stringify(row)).join('\n');
+const $=id=>document.getElementById(id);
+let rows=[],demo=false,generation=0,url=null,en=false;
+const original=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent]);
+function say(target,de='',eng=''){
+  $(target).textContent=en?eng:de;
+  $(target).dataset.de=de;
+  $(target).dataset.en=eng;
+}
+function language(english){
+  en=english;
+  document.documentElement.lang=en?'en':'de';
+  $('lang').lang=en?'de':'en';
+  $('lang').textContent=en?'Deutsch':'English';
+  for(const [el,de] of original)el.textContent=en?el.dataset.en:de;
+  for(const id of ['msg','issue'])$(id).textContent=$(id).dataset[en?'en':'de']||'';
+}
+function invalidate(){
+  if(url)URL.revokeObjectURL(url);
+  url=null;
+  $('out').hidden=true;
+  $('save').removeAttribute('href');
+  $('preview').textContent='';
+  say('issue');
+}
+function empty(){
+  invalidate();
+  for(const name of ['task','outcome','path'])$(name).value='';
+  $('confirm').checked=false;
+  $('confirm-label').hidden=demo;
+  const v=rows[$('turn').value];
+  $('facts').textContent=v?v.start+' → '+v.end+' · '+v.model:'';
+}
+function reset(keepFile=false){
+  generation++;rows=[];demo=false;
+  $('record').hidden=true;
+  $('turn').replaceChildren();
+  if(keepFile!==true)$('file').value='';
+  empty();say('msg');
+}
+function fill(values,fictional){
+  rows=values;
+  if(!rows.length)return say('msg','Kein vollständiger Schritt mit eindeutiger Modellangabe gefunden. Prüfen Sie das Format.','No complete turn with a consistent model found. Check the format.');
+  demo=fictional;
+  rows.forEach((v,i)=>$('turn').add(new Option((i+1)+' · '+v.start,''+i)));
+  $('turn').value='0';
+  $('record').hidden=false;
+  empty();
+  if(demo){
+    say('msg','Fiktives Beispiel · keine echte Datei gelesen.','Fictional example · no file was read.');
+    $('task').value=en?'Export a fictional note':'Eine fiktive Notiz exportieren';
+    $('path').value='evidence/result.txt';
+    $('outcome').value='succeeded';
+  }else say('msg','Auswählbare Schritte in der Datei: '+rows.length+'. Wählen Sie nur einen einzeln ausgeführten Schritt.','Eligible turns in this file: '+rows.length+'. Choose only a single-agent turn.');
+}
+const offline=location.protocol==='file:';
+$('closed').hidden=offline;
+$('local').hidden=!offline;
+$('sample').onclick=()=>{reset();fill(extract(example),true);};
+$('reset').onclick=reset;
+$('lang').onclick=()=>language(!en);
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  reset(true);
+  if(!offline||!file)return;
+  if(!/\.jsonl$/i.test(file.name)||!file.size||file.size>16777216)return say('msg','Wählen Sie eine nicht leere .jsonl-Datei bis 16 MiB.','Choose a non-empty .jsonl file up to 16 MiB.');
+  const current=generation;
+  try{
+    const buffer=await file.arrayBuffer();
+    if(current!==generation)return;
+    const data=new TextDecoder('utf-8',{fatal:true}).decode(buffer);
+    fill(extract(data),false);
+  }catch{
+    if(current===generation)say('msg','Nicht verarbeitet. Prüfen Sie UTF-8, gültige JSON-Zeilen und Schritt-IDs. Maximal 100.000 Zeilen und 5.000 Gruppen.','Could not process file. Check UTF-8, JSON lines and turn IDs. Limit 100,000 lines and 5,000 groups.');
+  }
+};
+$('turn').onchange=empty;
+for(const name of ['task','outcome','path','confirm'])$(name).oninput=$(name).onchange=invalidate;
+$('make').onclick=()=>{
+  invalidate();
+  const i=Number($('turn').value);
+  if(!rows[i])return;
+  if(!demo&&!$('confirm').checked)return say('issue','Bestätigen Sie zuerst die Angaben zu Agent und Modell.','Check and confirm the agent and model information first.');
+  const data=makeRecord(rows[i],i+1,$('task').value,$('outcome').value,$('path').value,demo);
+  if(!data)return say('issue','Prüfen Sie Aufgabe, Ergebnis und ggf. den relativen Pfad ohne Punktsegmente.','Check task, outcome and any relative path. Avoid dot segments.');
+  const json=JSON.stringify(data,null,2)+'\n';
+  $('preview').textContent=json;
+  url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  $('save').download=demo?'fictional-run.json':'run.json';
+  $('save').href=url;
+  $('out').hidden=false;
+};
+window.addEventListener('pagehide',reset);
+reset();language(navigator.language?.startsWith('en')||false);
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+# Keep logs, exports and other local files out of the repository.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!codex-jsonl-1.0.html
+!test.mjs
