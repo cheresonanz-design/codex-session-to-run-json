@@ -8,6 +8,8 @@ Free for personal use. No sign-in, API key, browser extension or purchase requir
 
 **[Why did my file go missing after I moved run.json?](FILE-CHECK.md)** Predict which note the record points to, then compare five results. You can try it right here on GitHub.
 
+[Download all five fictional cases (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) and open folders A–E. Only JSON and text files are included.
+
 ## Try it with fictional data
 
 1. Unzip the download or save [codex-jsonl-1.0.html](codex-jsonl-1.0.html) using **Download raw file** on GitHub. Open it locally in a browser. Use **English** if the page opens in German. Select the example again after changing the language to refresh its task text.
@@ -80,6 +82,8 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
 
 **[Warum fehlt meine Datei nach dem Kopieren?](FILE-CHECK.md#deutsch)** Sehen Sie sich drei Ordner mit zwei unterschiedlichen Notizen an und vergleichen Sie fünf Prüfergebnisse direkt auf GitHub.
+
+[Fünf fiktive Fälle herunterladen (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) und die Ordner A bis E öffnen. Das Archiv enthält ausschließlich JSON- und Textdateien.
 
 1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
 2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.

@@ -6,6 +6,8 @@ A note should contain `42`. You saved the [fictional example](README.md#try-it-w
 
 You can work this out on the page. No installation or log upload needed.
 
+[Download all five fictional cases (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip). Extract to a new folder. Open the text files in A and C side by side. B is missing its note on purpose. D and E are for question 3. No code or real session data is included.
+
 ```text
 A/
 ├── fictional-run.json       → evidence/result.txt
@@ -40,6 +42,12 @@ The wrong note is present. Both notes have the same name and length. The exporte
 <details>
 <summary><strong>3. What changes if you know the original checksum?</strong></summary>
 
+In PowerShell, open the folder containing A–E and run this command on the trusted original in A. To compare the copy, replace `A` with `C` and run it again. Keep the value from A as the reference.
+
+```powershell
+(Get-FileHash -LiteralPath .\A\evidence\result.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+```
+
 Use a copy of the JSON. In its first agent's `evidence` array, replace the path-only object with the object below. The reference comes from the original two bytes, `42`. Using the suspect copy to set the reference would defeat the comparison.
 
 ```json
@@ -73,6 +81,8 @@ Two warnings remain in every row. The example leaves the expected number of agen
 
 ### Warum fehlt meine Datei, nachdem ich die run.json kopiert habe?
 
+[Fünf fiktive Fälle herunterladen (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) und in einen neuen Ordner entpacken. Öffnen Sie die Textdateien in A und C nebeneinander. In B fehlt die Notiz absichtlich. D und E gehören zur dritten Frage. Das Archiv enthält weder Programme noch echte Sitzungsdaten.
+
 In der Notiz sollte `42` stehen. Sie haben den Datensatz aus dem [kostenlosen Beispiel](README.md#deutsch) in einen anderen Ordner kopiert. **Welche Datei gehört jetzt dazu?** Die Skizze oben zeigt drei Ordner mit derselben JSON-Datei. Die Notizen enthalten jeweils nur zwei Ziffern ohne Leerzeichen oder Zeilenumbruch.
 
 <details>
@@ -91,6 +101,12 @@ Die Datei ist lesbar. Name und Größe stimmen. In der Datei steht aber `24`. Im
 
 <details>
 <summary><strong>3. Wie fallen vertauschte Ziffern automatisch auf?</strong></summary>
+
+Öffnen Sie PowerShell im entpackten Ordner, in dem A bis E liegen. Berechnen Sie die Prüfsumme des vertrauenswürdigen Originals in A. Ersetzen Sie anschließend im Befehl `A` durch `C` und vergleichen Sie die beiden Ergebnisse. Als Referenz dient der Wert aus A.
+
+```powershell
+(Get-FileHash -LiteralPath .\A\evidence\result.txt -Algorithm SHA256).Hash.ToLowerInvariant()
+```
 
 Verwenden Sie eine Kopie des Datensatzes. Ersetzen Sie im Feld `evidence` des ersten Agenten den Eintrag mit dem Dateipfad durch diesen Eintrag mit der bekannten Prüfsumme der ursprünglichen Notiz.
 
