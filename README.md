@@ -2,9 +2,11 @@
 
 Turn one completed step from a saved Codex session into a small record you can inspect. The offline HTML file reads the recorded times and model label. You describe the task, decide whether it worked and can add a relative file path.
 
-**[Download the offline helper (ZIP, 7 KB)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-1.0.zip)** · [Check your format without uploading a log](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check) · [Deutsch](#deutsch)
+**[Download the offline helper (ZIP, 7 KB)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip)** · [Check your format without uploading a log](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check) · [Deutsch](#deutsch)
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
+
+**[Why did my file go missing after I moved run.json?](FILE-CHECK.md)** Predict which note the record points to, then compare five results. You can try it right here on GitHub.
 
 ## Try it with fictional data
 
@@ -77,7 +79,9 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
 
-1. [ZIP herunterladen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
+**[Warum fehlt meine Datei nach dem Kopieren?](FILE-CHECK.md#deutsch)** Sehen Sie sich drei Ordner mit zwei unterschiedlichen Notizen an und vergleichen Sie fünf Prüfergebnisse direkt auf GitHub.
+
+1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
 2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
 3. Über **JSON speichern** erhalten Sie `fictional-run.json`. Für eigene Daten verwenden Sie eine Kopie einer abgeschlossenen Sitzung mit nur einem Agenten. Verwenden Sie keine vertraulichen Angaben in der Aufgabe oder im Dateipfad. Bewahren Sie Protokoll und Export außerhalb des Repositorys auf. Geben Sie die Dateien niemals öffentlich weiter.
 
