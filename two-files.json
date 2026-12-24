@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fictional-two-files",
+  "started_at": "2026-12-01T10:00:00.000Z",
+  "ended_at": "2026-12-01T10:03:00.000Z",
+  "agents": [
+    {
+      "id": "agent-1",
+      "task": "Save two identical copies of the digits 42",
+      "reported_model": "example-model",
+      "status": "succeeded",
+      "started_at": "2026-12-01T10:00:00.000Z",
+      "ended_at": "2026-12-01T10:03:00.000Z",
+      "evidence": [
+        {
+          "path": "A/evidence/result.txt",
+          "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+        },
+        {
+          "path": "C/evidence/result.txt",
+          "sha256": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+        }
+      ]
+    }
+  ],
+  "expected_agents": 1,
+  "expected_models": {
+    "example-model": 1
+  }
+}

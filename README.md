@@ -73,6 +73,8 @@ The SHA-256 of the HTML file for version 1.0 is `c0e6dbeeb4090d18dcf45803bd35660
 
 ## Check a file reference
 
+**[Both files exist, but the checker says evidence_outside_root](FILE-CHECK.md#why-evidence_outside_root-appears)**. Try one record with two notes. See how changing the working directory differs from moving the JSON.
+
 [Compare two fictional reports for free](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en). One report has a missing file. The other shows what changes when it becomes readable.
 
 We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EUR once** for personal, non-commercial use. That separate local checker uses Node.js 20 or later and checks a prepared record and its file references. It cannot judge the contents of your work. The free converter above works independently.
@@ -92,6 +94,8 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
 
 ### Wann lohnt sich die zusätzliche Prüfung?
+
+**[Beide Dateien sind da. Woher kommt evidence_outside_root?](FILE-CHECK.md#was-evidence_outside_root-bedeutet)** Prüfen Sie zwei Notizen mit einem Datensatz und vergleichen Sie, was beim Verschieben der JSON-Datei passiert.
 
 Für eine einzelne Notiz genügt meist ein Blick in die Datei. Bei vielen Dateien kann ein automatischer Abgleich helfen. In der Übung lässt sich die Datei öffnen, enthält aber `24` statt `42`. Damit der Prüfer den Unterschied erkennt, braucht er den vorher festgelegten SHA-256-Wert der erwarteten Datei.
 

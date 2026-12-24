@@ -75,6 +75,44 @@ We ran these cases with Agent Run Audit 0.2.3. Rows A–C use the converter's fi
 
 Two warnings remain in every row. The example leaves the expected number of agents and model counts unspecified. These exit codes come from the separate checker. The converter only prepares the record.
 
+## Why evidence_outside_root appears
+
+**Both files exist. Why does the check fail?** Use the A–E folders from the [free exercise ZIP](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip). The new [two-files.json](two-files.json) asks for two copies of `42`. It includes a reference for each file and expects one agent using the fictional model. You can compare the digits by eye.
+
+[Save the example JSON](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/two-files.json) **next to A and C**, at the top of the extracted folder. Leave the original folders intact.
+
+```text
+practice/
+├── two-files.json
+├── A/evidence/result.txt    42
+├── B/
+└── C/evidence/result.txt    24
+```
+
+Which result changes if you open a terminal in C? What if you move the JSON into B instead?
+
+<details>
+<summary><strong>See the four checks and how to fix each problem</strong></summary>
+
+The input JSON sets the base folder for file references. Switching terminal folders leaves that base unchanged when you pass the same absolute input path. A relative `--input` argument is resolved from the terminal folder.
+
+| Input and files | Finding in 0.2.3 | Exit |
+|---|---|---:|
+| JSON beside A and C, original notes | 1 × `hash_mismatch` in C | 2 |
+| Same JSON inside B, unchanged paths | 2 × `evidence_unavailable` | 2 |
+| JSON inside B, paths start with `../A/` and `../C/` | 2 × `evidence_outside_root` | 2 |
+| JSON back at the top, both notes restored to the two bytes `42` | Both match | 0 |
+
+All four checks give zero warnings. In B, the original paths point to subfolders of B. Adding `../` leads outside the allowed folder. Keep the JSON and the files you mean to check together in a dedicated folder. For the last row, use the original JSON and a fresh practice copy. Replace C’s note with a copy of A’s. Leave both reference values unchanged.
+
+</details>
+
+**Already have the checker?** Open PowerShell in the practice folder. For the command below, extract your purchased 0.2.3 package to a new sibling folder named `audit-kit`. Use a new output folder each time. The first run should flag C in `pair-report/report.html`.
+
+```powershell
+node ..\audit-kit\skills\agent-run-audit\scripts\audit.mjs --input .\two-files.json --out .\pair-report
+```
+
 **One note?** Check its location and open it yourself. **Several files to check each time?** [Compare two free example reports](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en) before deciding whether you need [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ). We sell it for **19 EUR once** for personal, non-commercial use. It requires Node.js 20 or later.
 
 ## Deutsch
@@ -122,6 +160,44 @@ Die Referenz muss aus dem vertrauenswürdigen Original stammen. Schon ein zusät
 </details>
 
 In der [Tabelle](#five-results-from-the-local-checker) stehen die Ergebnisse des separaten Prüfers in Version 0.2.3. In B fehlt die Datei, in D weicht sie von der Referenz ab. In E passt die Prüfsumme. Zwei Warnungen bleiben in allen fünf Fällen, weil im Beispiel die erwartete Anzahl der Agenten und die Anzahl je Modell fehlen. Die kostenlose Konvertierung speichert nur den Verweis.
+
+### Was evidence_outside_root bedeutet
+
+**Beide Dateien sind da. Warum schlägt die Prüfung fehl?** Verwenden Sie die Ordner A bis E aus dem [kostenlosen Übungsarchiv](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip). Die zusätzliche [two-files.json](two-files.json) erwartet zweimal `42` und enthält für beide Kopien eine Referenz. Auch die erwartete Anzahl der Agenten und der Modellangaben ist vorgegeben. Die beiden Zahlen können Sie direkt im Texteditor vergleichen.
+
+[Beispieldatei speichern](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/two-files.json) und **neben A und C** in den gemeinsamen Ordner legen. Die übrigen Ordner bleiben unverändert.
+
+```text
+Uebung/
+├── two-files.json
+├── A/evidence/result.txt    42
+├── B/
+└── C/evidence/result.txt    24
+```
+
+Was ändert sich, wenn Sie das Terminal in C öffnen? Und was passiert, wenn Sie stattdessen die JSON-Datei nach B verschieben?
+
+<details>
+<summary><strong>Vier Ergebnisse und die jeweilige Ursache anzeigen</strong></summary>
+
+Der Prüfer sucht die Dateien vom Ordner der Eingabe-JSON aus. Bei demselben absoluten Eingabepfad ändert ein anderer Terminalordner daran nichts. Ein relativer Pfad bei `--input` beginnt hingegen im Terminalordner.
+
+| Eingabe und Dateien | Befund in 0.2.3 | Exit |
+|---|---|---:|
+| JSON neben A und C, ursprüngliche Notizen | 1 × `hash_mismatch` in C | 2 |
+| Dieselbe JSON in B, Pfade unverändert | 2 × `evidence_unavailable` | 2 |
+| JSON in B, Pfade beginnen mit `../A/` und `../C/` | 2 × `evidence_outside_root` | 2 |
+| JSON zurück im gemeinsamen Ordner, beide Notizen enthalten genau die zwei Bytes `42` | Beide stimmen überein | 0 |
+
+Alle vier Prüfungen ergeben null Warnungen. In B zeigen die ursprünglichen Pfade auf Unterordner von B. Mit `../` führen sie aus dem erlaubten Ordner heraus. Legen Sie die Eingabe mit den benötigten Dateien in einem eigenen Übungsordner ab. Für die letzte Zeile verwenden Sie die unveränderte JSON-Datei. Ersetzen Sie in einer frischen Übungskopie die Notiz in C durch eine Kopie der Notiz aus A. Beide Referenzwerte bleiben unverändert.
+
+</details>
+
+**Sie haben den Prüfer bereits?** Öffnen Sie PowerShell im Übungsordner. Entpacken Sie das gekaufte Paket 0.2.3 für diesen Befehl in einen neuen Ordner namens `audit-kit` neben dem Übungsordner. Wählen Sie bei jeder Wiederholung einen neuen Ausgabeordner. Beim ersten Durchgang zeigt `pair-report/report.html` die Abweichung in C.
+
+```powershell
+node ..\audit-kit\skills\agent-run-audit\scripts\audit.mjs --input .\two-files.json --out .\pair-report
+```
 
 Für eine einzelne Notiz reichen Ordneransicht und Texteditor. Wer regelmäßig viele Dateien prüft, kann zuerst [zwei kostenlose Musterberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de). Wir bieten [Agent Run Audit auf Payhip](https://payhip.com/b/hwcBJ) für **einmalig 19 EUR** zur persönlichen, nicht gewerblichen Nutzung an. Voraussetzung ist Node.js ab Version 20.
 
