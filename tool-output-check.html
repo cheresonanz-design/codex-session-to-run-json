@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UyN/4YPjheGwDQ+yzqOXsm51+JSFfcOrVsAcC30gJ/4='; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing tool outputs in Codex</title>
+<style>
+:root{color-scheme:light;--ink:#172e32;--muted:#435e60;--line:#c5d5cc;--paper:#f3f5ef;--green:#006253;--orange:#8f3504}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,sans-serif}
+[hidden]{display:none!important}header,main,footer{width:min(94%,940px);margin:auto}header,.row,#pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:.92rem}.logo{display:flex;align-items:center;gap:11px;font-weight:750}.logo svg{width:34px;height:34px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.7vw,3.15rem);line-height:1.04;letter-spacing:-.043em;max-width:22ch;text-wrap:balance}
+h2{font-size:1.24rem;line-height:1.2;letter-spacing:-.02em}p{max-width:75ch}p+p{margin-top:9px}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:center;padding:32px 0 25px}.intro p{margin-top:12px;max-width:52ch;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button,.pick{border-radius:8px;cursor:pointer;background:white;font:inherit;font-weight:650;font-size:.95rem;line-height:1.3;border:1px solid #85a39b;padding:10px 15px;color:var(--ink)}
+button:hover,.pick:hover{background:#e2eee8}button:disabled{opacity:.55;cursor:default}
+.primary,[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}.primary:hover,[aria-pressed=true]:hover{background:#004e41}
+button:focus-visible,.pick:focus-within,summary:focus-visible{outline:3px solid #c75c15;outline-offset:3px}
+#en,#de{padding:6px 11px}aside{background:#dcece4;border-radius:12px;padding:20px}aside p,.small,details,footer{font-size:.91rem;color:var(--muted)}
+.pick{display:inline-block;position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,3vw,26px);box-shadow:0 6px 18px #204a3310}
+#origin{font-size:.82rem;letter-spacing:.075em;text-transform:uppercase;font-weight:750;color:var(--green)}
+#note{margin:8px 0 0}.summary{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:1px;background:#41605f;color:white;border-radius:10px;overflow:hidden}
+.summary div{background:var(--ink);padding:11px 17px}.summary b{display:block;font:600 1.8rem/1.12 ui-monospace,monospace}.summary span{color:#def0e8;font-size:.87rem}#review{color:#ffcb98}
+table{width:100%;border-collapse:collapse;line-height:1.35;table-layout:fixed}td,th{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-size:.84rem;color:var(--muted)}td{font-variant-numeric:tabular-nums}th:first-child{width:23%}th:last-child{width:33%}td:last-child{color:var(--green);font-weight:680}
+.attention{background:#fff1df}.attention td:last-child{color:var(--orange)}
+#pager,.resultline{margin-top:14px}#notice{flex:1 1 270px}#notice:empty{display:none}
+details{margin:16px 0;padding:16px 0;border-block:1px solid var(--line)}summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{margin-top:12px}code{overflow-wrap:anywhere}
+footer{padding:4px 0 28px} @media(max-width:720px){.intro{grid-template-columns:1fr;padding:20px 0;gap:14px}aside{padding:14px}.summary div{padding:10px}.summary span{display:block}.row{align-items:flex-start}}
+@media(max-width:520px){header{padding:12px 0}.logo{font-size:.8rem}#en,#de{padding:6px}.actions{display:grid}.summary div{padding:8px}.summary span{font-size:.76rem}th,td{font-size:.8rem;padding:9px 4px}th:first-child{width:21%}th:last-child{width:32%}.sheet{padding:14px 10px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#172e32"/><g fill="none" stroke="#c3efbd" stroke-width="2.6"><path d="M8 11h20M8 25h10"/><circle cx="10" cy="11" r="3" fill="#172e32"/><circle cx="26" cy="11" r="3" fill="#172e32"/><circle cx="10" cy="25" r="3" fill="#172e32"/><circle cx="26" cy="25" r="3" stroke="#ffb372" stroke-dasharray="3 2"/></g></svg>CheDataCheck · JSONL</div>
+<div><button id="en" lang="en" aria-label="English">EN</button> <button id="de" lang="de" aria-label="Deutsch">DE</button></div></header>
+<main>
+<div class="intro">
+<div><h1 data-en="Which tool call has no output?" data-de="Wo fehlt die Tool-Ausgabe?">Which tool call has no output?</h1>
+<p data-en="Match calls and outputs by ID in a saved Codex session. Compare line numbers without displaying arguments, IDs or output text." data-de="Vergleichen Sie Aufrufe und Ausgaben einer gespeicherten Codex-Sitzung anhand ihrer Kennung. Sichtbar sind die Zeilennummern. Argumente, Kennungen und Ausgabetexte bleiben ausgeblendet."></p></div>
+<aside><h2 data-en="Check a local copy" data-de="Lokale Kopie prüfen"></h2>
+<p class="small" data-en="One UTF-8 .jsonl file, up to 16 MiB. This page runs locally without uploads." data-de="Eine .jsonl-Datei in UTF-8 bis 16 MiB. Die Prüfung läuft lokal ohne Upload."></p>
+<div class="actions"><div id="fileArea" hidden><label class="pick primary"><span data-en="Choose JSONL" data-de="JSONL wählen"></span><input id="file" type="file" accept=".jsonl"></label></div><button id="clear" data-en="Clear" data-de="Leeren"></button></div>
+<p id="online" hidden></p></aside>
+</div>
+<section class="sheet">
+<div class="row"><h2 data-en="Call-by-call review" data-de="Aufrufe im Vergleich"></h2><span id="origin"></span></div>
+<div class="actions"><button id="start" data-en="Try missing output" data-de="Fehlende Ausgabe testen"></button><button id="finish" data-en="Try a recorded error" data-de="Fehlermeldung testen"></button></div>
+<p id="note"></p>
+<div id="results" hidden>
+<div class="summary"><div><b id="events"></b><span data-en="Records" data-de="Einträge"></span></div><div><b id="paired"></b><span data-en="Pairs" data-de="Paare"></span></div><div><b id="review"></b><span data-en="To review" data-de="Zu prüfen"></span></div></div>
+<table><thead><tr><th data-en="Type" data-de="Typ"></th><th data-en="Call line" data-de="Aufruf in Zeile"></th><th data-en="Output line" data-de="Ausgabe in Zeile"></th><th data-en="Finding" data-de="Befund"></th></tr></thead><tbody id="body"></tbody></table>
+<div id="pager" hidden><button id="prev"></button><span id="range"></span><button id="next"></button></div>
+</div>
+<div class="row resultline"><p class="small" id="notice" role="status" aria-live="polite"></p><button id="filter" hidden></button></div>
+</section>
+<details><summary data-en="What the counts mean and where to stop" data-de="Was die Zahlen bedeuten und was offen bleibt"></summary>
+<p data-en="Only response_item rows with function_call, custom_tool_call and their corresponding _output types count. Matching uses the exact call_id in this file. Blanks count as lines. A dash means no line on that side. A plus shows extra records for a repeated ID." data-de="Gezählt werden nur response_item-Zeilen mit function_call, custom_tool_call und den zugehörigen _output-Typen. Maßgeblich ist die exakte call_id in dieser Datei. Leerzeilen zählen mit. Ein Strich steht für eine fehlende Zeile, ein Plus für weitere Einträge derselben Kennung."></p>
+<p data-en="A pair has one call followed by one matching output record with a string or array, even if empty or reporting failure. No exit code, output content, file, model or task result is verified. Review groups are counted once per ID. An unusable ID counts separately on each line." data-de="Ein Paar umfasst einen Aufruf und danach eine passende Ausgabe als Text oder Liste, auch bei leerem Inhalt oder Fehler. Exitcode, Inhalt, Datei, Modell und Aufgabenergebnis werden nicht geprüft. Offene Gruppen zählen einmal je Kennung. Eine unbrauchbare Kennung zählt pro Zeile."></p>
+<p data-en="Limits are 100,000 lines and 20,000 recognized records. Other event types and codex exec --json streams are outside this check. A partial log can lack either side. Check the original and the resulting work before repeating an action." data-de="Grenzen sind 100.000 Zeilen und 20.000 erkannte Einträge. Andere Ereignisse und codex exec --json sind nicht abgedeckt. Bei einem Ausschnitt kann eine Seite des Paars fehlen. Prüfen Sie vor einer Wiederholung das Original und das Arbeitsergebnis."></p></details>
+<noscript>JavaScript required · JavaScript erforderlich</noscript></main>
+<footer>CheDataCheck by VeriTakt Collective · <span data-en="Independent offline tool for personal use" data-de="Unabhängiges Offline-Werkzeug für den persönlichen Gebrauch"></span></footer>
+<script>'use strict';
+const maxBytes=16*1024*1024;
+const types=new Map([
+  ['function_call',['fn','call']], ['function_call_output',['fn','output']],
+  ['custom_tool_call',['custom','call']], ['custom_tool_call_output',['custom','output']]
+]);
+
+// Only retain line numbers and fixed labels in the result. IDs are local to this scan.
+function scan(source) {
+  const groups=new Map(), rows=[];
+  let count=0, events=0;
+  if (new TextEncoder().encode(source).length>maxBytes) throw Error('size');
+  const lines=source.endsWith('\n')?source.slice(0,-1):source;
+  for(const raw of lines.split('\n',100001)){
+    if(++count>100000) throw Error('limit');
+    if(!raw.trim()) continue;
+    let item;
+    try{ item=JSON.parse(raw); }catch{ throw Error('json:'+count); }
+    if(!item||typeof item!=='object'||Array.isArray(item)) throw Error('json:'+count);
+    if(item.type!=='response_item') continue;
+    const p=item.payload;
+    if(!p||typeof p!=='object'||Array.isArray(p)||typeof p.type!=='string') throw Error('shape:'+count);
+    const kind=types.get(p.type);
+    if(!kind) continue;
+    if(++events>20000) throw Error('limit');
+    const [family,side]=kind;
+    const id=p.call_id;
+    const validID=typeof id==='string' && id.length<=512 && !/[\s\u0000-\u001f\u007f]/u.test(id) && id.length>0;
+    const stub={family,call:side==='call'?count:null,output:side==='output'?count:null};
+    if(!validID){rows.push({...stub,status:'noID'});continue;}
+    if(!groups.has(id)) groups.set(id,[]);
+    const readable=side==='call'||typeof p.output==='string'||Array.isArray(p.output);
+    groups.get(id).push({...stub,readable});
+  }
+  for(const parts of groups.values()){
+    const first=parts[0], second=parts[1];
+    let status;
+    if(parts.length>2||parts.some(v=>v.family!==first.family)||second&&Boolean(first.call)===Boolean(second.call)) status='ambiguous';
+    else if(parts.some(v=>!v.readable)) status='badOutput';
+    else if(!second) status=first.call?'missing':'orphan';
+    else status=first.call?'paired':'order';
+    const calls=parts.filter(p=>p.call).map(p=>p.call);
+    const outputs=parts.filter(p=>p.output).map(p=>p.output);
+    rows.push({family:parts.every(p=>p.family===first.family)?first.family:'mixed',
+      call:calls[0]??null,output:outputs[0]??null,status,
+      extraCalls:Math.max(0,calls.length-1),extraOutputs:Math.max(0,outputs.length-1)});
+  }
+  const pos=r=>Math.min(r.call??Infinity,r.output??Infinity);
+  rows.sort((a,b)=>pos(a)-pos(b));
+  const paired=rows.filter(r=>r.status==='paired').length;
+  return {events,paired,review:rows.length-paired,rows};
+}
+function example(restored=false){
+  const events=[
+    {type:'function_call',name:'read_note',arguments:'{}',call_id:'note'},
+    {type:'custom_tool_call',name:'write_card',input:'fictional',call_id:'card'},
+    {type:'function_call_output',output:'42',call_id:'note'}
+  ];
+  if(restored)events.push({type:'custom_tool_call_output',output:'Unable to write the card',call_id:'card'});
+  return events.map(payload=>JSON.stringify({type:'response_item',payload})).join('\n');
+}
+const el=id=>document.getElementById(id);
+const local=location.protocol==='file:';
+const words={
+  en:{
+    fn:'Function',custom:'Custom tool',mixed:'Mixed types',
+    paired:'Output recorded',missing:'Output missing',orphan:'Call missing',order:'Output before call',
+    noID:'Check call_id',ambiguous:'Conflicting records',badOutput:'Check output field',
+    file:'Local file',sample:'Fictional example',reset:'Cleared. No file selected.',
+    reading:'Reading locally…',empty:'No supported calls or outputs found. Check the file format.',
+    review:'Check the highlighted rows. A missing output leaves the outcome unknown.',
+    found:'Every listed call has an output record. Check the work before reporting success.',
+    size:'Choose a nonempty .jsonl file of at most 16 MiB.',limit:'This file exceeds the line or event limit.',
+    json:'Invalid JSON object on line ',shape:'Unexpected response_item on line ',
+    read:'Cannot read this file. Check that it is UTF-8 JSONL.',more:'more',range:'Groups',
+    initial:'Two calls, one recorded output. Which call needs a second look?',
+    added:'Line 4 says “Unable to write the card”. Both calls now have an output. The second task still failed.',
+    hidden:'The file picker is available only in the downloaded HTML file opened from disk.',
+    all:'Show all groups',only:'Only show rows to review', prev:'Previous',next:'Next'
+  },
+  de:{
+    fn:'Funktion',custom:'Eigenes Tool',mixed:'Gemischte Typen',
+    paired:'Ausgabe vorhanden',missing:'Ausgabe fehlt',orphan:'Aufruf fehlt',order:'Ausgabe vor Aufruf',
+    noID:'call_id prüfen',ambiguous:'Widerspruch',badOutput:'Ausgabefeld prüfen',
+    file:'Lokale Datei',sample:'Fiktives Beispiel',reset:'Zurückgesetzt. Keine Datei ausgewählt.',
+    reading:'Datei wird lokal gelesen…',empty:'Keine unterstützten Aufrufe oder Ausgaben gefunden. Dateiformat prüfen.',
+    review:'Prüfen Sie die markierten Zeilen. Fehlt die Ausgabe, bleibt das Ergebnis offen.',
+    found:'Für jeden aufgeführten Aufruf gibt es eine Ausgabe. Prüfen Sie vor der Freigabe das Ergebnis.',
+    size:'Wählen Sie eine nicht leere .jsonl-Datei bis 16 MiB.',limit:'Die Datei überschreitet die Zeilen- oder Ereignisgrenze.',
+    json:'Ungültiges JSON-Objekt in Zeile ',shape:'Unerwarteter Aufbau von response_item in Zeile ',
+    read:'Datei nicht lesbar. Bitte UTF-8 und JSONL prüfen.',more:'weitere',range:'Gruppen',
+    initial:'Zwei Aufrufe, eine aufgezeichnete Ausgabe. Welcher Aufruf bleibt offen?',
+    added:'Zeile 4 meldet „Karte konnte nicht geschrieben werden“. Beide Ausgaben liegen vor. Die zweite Aufgabe ist trotzdem fehlgeschlagen.',
+    hidden:'Die Dateiauswahl ist nur in der heruntergeladenen, lokal geöffneten HTML-Datei verfügbar.',
+    all:'Alle Gruppen anzeigen',only:'Nur offene Fälle anzeigen', prev:'Zurück',next:'Weiter'
+  }
+};
+let lang=navigator.language?.toLowerCase().startsWith('de')?'de':'en';
+let state=null,page=0,only=false,token=0,mode='sample',message='initial',line='';
+let serial=0,bytesRead=0;
+const step=20;
+function draw(){
+  const t=words[lang];
+  document.documentElement.lang=lang;
+  document.title=lang==='de'?'Fehlende Tool-Ausgaben in Codex':'Missing tool outputs in Codex';
+  document.querySelectorAll('[data-en]').forEach(n=>n.textContent=n.dataset[lang]);
+  el('de').setAttribute('aria-pressed',String(lang==='de'));
+  el('en').setAttribute('aria-pressed',String(lang==='en'));
+  el('notice').textContent=t[message]+line;
+  el('note').hidden=mode!=='sample';
+  el('note').textContent=mode==='sample'?(state?.events===4?t.added:t.initial):'';
+  el('origin').textContent=!state?'—':mode==='file'?t.file+' #'+serial+' · '+bytesRead+' B':t.sample;
+  el('results').hidden=!state;
+  el('fileArea').hidden=!local;
+  el('online').hidden=local;
+  el('online').textContent=t.hidden;
+  el('body').replaceChildren();
+  el('filter').hidden=true;
+  if(!state)return;
+  el('events').textContent=state.events;
+  el('paired').textContent=state.paired;
+  el('review').textContent=state.review;
+  el('filter').hidden=!state.review;
+  el('filter').textContent=only?t.all:t.only;
+  const list=only?state.rows.filter(r=>r.status!=='paired'):state.rows;
+  const from=page*step;
+  for(const entry of list.slice(from,from+step)){
+    const row=document.createElement('tr');
+    const label=(n,extra)=>n===null?'—':String(n)+(extra?' (+'+extra+')':'');
+    for(const text of [t[entry.family],label(entry.call,entry.extraCalls),label(entry.output,entry.extraOutputs),t[entry.status]]){
+      const cell=document.createElement('td');cell.textContent=text;row.append(cell);
+    }
+    if(entry.status!=='paired')row.className='attention';
+    el('body').append(row);
+  }
+  el('pager').hidden=list.length<=step;
+  el('prev').textContent=t.prev;el('next').textContent=t.next;
+  el('prev').disabled=page===0;el('next').disabled=from+step>=list.length;
+  el('range').textContent=t.range+' '+(from+1)+'–'+Math.min(from+step,list.length)+' / '+list.length;
+}
+function reset(reason){
+  token++;page=0;only=false;state=null;mode='';message=reason;line='';
+  el('file').value='';draw();
+}
+function show(data,kind){
+  state=data.rows.length?data:null;mode=kind;page=0;only=false;
+  message=!state?'empty':state.review?'review':'found';draw();
+}
+function demo(second){
+  reset('reset');show(scan(example(second)),'sample');
+}
+async function loadFile(){
+  const file=el('file').files[0];
+  reset('reset');
+  if(!local||!file)return;
+  if(!/\.jsonl$/i.test(file.name)||!file.size||file.size>maxBytes){reset('size');return;}
+  const ticket=token;
+  message='reading';draw();
+  try{
+    const bytes=await file.arrayBuffer();
+    if(ticket!==token)return;
+    const source=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    const report=scan(source);
+    serial++;bytesRead=bytes.byteLength;
+    show(report,'file');
+  }catch(e){
+    if(ticket!==token)return;
+    const parts=/^(json|shape):([0-9]{1,6})$/.exec(e.message);
+    message=parts?parts[1]:['size','limit'].includes(e.message)?e.message:'read';
+    line=parts?parts[2]:'';draw();
+  }
+}
+for(const code of ['en','de'])el(code).onclick=()=>{lang=code;draw();};
+el('file').onchange=loadFile;
+el('clear').onclick=()=>reset('reset');
+el('start').onclick=()=>demo(false);
+el('finish').onclick=()=>demo(true);
+el('prev').onclick=()=>{if(page>0){page--;draw();}};
+el('next').onclick=()=>{if(!el('next').disabled){page++;draw();}};
+el('filter').onclick=()=>{only=!only;page=0;draw();};
+window.addEventListener('pagehide',()=>reset('reset'));
+demo(false);</script>
+</body></html>
