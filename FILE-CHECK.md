@@ -89,6 +89,8 @@ practice/
 └── C/evidence/result.txt    24
 ```
 
+**Try just the JSON first.** Choose `two-files.json` in the [free browser check](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#audit-format-controls). Expect **2 paths and 2 reference hashes**. The browser reads only the JSON. It cannot tell that the second note says `24` instead of `42`. In a practice copy, change the first path to `../A/evidence/result.txt`. Check the copy again to see which field needs attention.
+
 Which result changes if you open a terminal in C? What if you move the JSON into B instead?
 
 <details>
@@ -174,6 +176,8 @@ Uebung/
 ├── B/
 └── C/evidence/result.txt    24
 ```
+
+**Zuerst nur die JSON-Datei testen.** Wählen Sie `two-files.json` im [kostenlosen Browsercheck](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#audit-format-controls). Erwarten Sie **2 Pfade und 2 Vergleichswerte**. Der Browser liest nur die JSON-Datei. Deshalb erkennt er nicht, dass die zweite Notiz `24` statt `42` enthält. Ändern Sie in einer Übungskopie den ersten Pfad in `../A/evidence/result.txt`. Prüfen Sie die Kopie erneut. Der Hinweis zeigt das betroffene Feld.
 
 Was ändert sich, wenn Sie das Terminal in C öffnen? Und was passiert, wenn Sie stattdessen die JSON-Datei nach B verschieben?
 
