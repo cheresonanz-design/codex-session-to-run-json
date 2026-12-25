@@ -17,6 +17,7 @@ Free for personal use. No sign-in, API key, browser extension or purchase requir
 1. Unzip the download or save [codex-jsonl-1.0.html](codex-jsonl-1.0.html) using **Download raw file** on GitHub. Open it locally in a browser. Use **English** if the page opens in German. Select the example again after changing the language to refresh its task text.
 2. Select **Try a fictional turn**, then **Create preview**. Two details to check are the three-minute interval and the model label `example-model`.
 3. Select **Save JSON** to download `fictional-run.json`. The built-in example references `evidence/result.txt`. It never creates or verifies that file.
+4. Open the [free file format check](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#audit-format-controls). Choose `fictional-run.json`. Expect **1 file path and 0 reference hashes**. The browser counts the reference without opening `evidence/result.txt`. You can still get this result if the text file is missing.
 
 These are the three records in the example. All three use the same turn ID.
 
@@ -94,8 +95,9 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
 2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
 3. Über **JSON speichern** erhalten Sie `fictional-run.json`. Für eigene Daten verwenden Sie eine Kopie einer abgeschlossenen Sitzung mit nur einem Agenten. Verwenden Sie keine vertraulichen Angaben in der Aufgabe oder im Dateipfad. Bewahren Sie Protokoll und Export außerhalb des Repositorys auf. Geben Sie die Dateien niemals öffentlich weiter.
+4. Öffnen Sie den [kostenlosen Formatcheck](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#audit-format-controls) und wählen Sie `fictional-run.json`. Sie sollten **1 Dateipfad und 0 SHA-256-Vergleichswerte** sehen. Der Browser prüft die Pflichtfelder und zählt den Verweis. Auch wenn `evidence/result.txt` fehlt, erhalten Sie dieses Ergebnis.
 
-Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
+Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode (Englisch)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
 
 ### Wann lohnt sich die zusätzliche Prüfung?
 
