@@ -6,6 +6,8 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
+**[Empty file after codex exec -o?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-output-last-message)** Check the process status and saved text before passing it on. The [standalone script](check-final-message.mjs) runs locally on Node.js 20 or later. Use a fresh path for each run. It cannot determine whether an answer is current or correct.
+
 **[Missing tool output after an interrupted Codex session?](TOOL-OUTPUT.md)** Find the call by line number. Save the [separate offline checker](tool-output-check.html) with **Download raw file**. Try both examples before choosing a log. No upload required.
 
 **[Why did my file go missing after I moved run.json?](FILE-CHECK.md)** Predict which note the record points to, then compare five results. You can try it right here on GitHub.
@@ -85,6 +87,8 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 ## Deutsch
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
+
+**[Ist die letzte Antwort von Codex leer?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-ausgabedatei-pruefen)** Prüfen Sie vor der Weiterverarbeitung den Exitcode und den gespeicherten Text. Das [separate Skript](check-final-message.mjs) läuft lokal mit Node.js ab Version 20. Verwenden Sie für jeden Lauf einen neuen Dateinamen. Es erkennt weder veraltete Inhalte noch fachliche Fehler.
 
 **[Fehlt nach einem Abbruch eine Tool-Ausgabe?](TOOL-OUTPUT.md#deutsch)** Finden Sie die Zeile mit dem offenen Aufruf. Speichern Sie den [separaten Offline-Prüfer](tool-output-check.html) über **Download raw file**. Beide Beispiele funktionieren ohne eigene Datei.
 
