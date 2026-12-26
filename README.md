@@ -6,6 +6,8 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
+**Right file, wrong contents?** In our example the file opens but contains `24` instead of `42`. You can check one file by hand. For repeated checks, [compare the free tools with Agent Run Audit (19 EUR once)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#price-fit-en). The paid checker compares files to hashes you supply. It requires Node.js 20 or later and is for personal, non-commercial use.
+
 **[Plan a check before you run Codex](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#install)** · [Read the free skill](skills/plan-run-evidence/SKILL.md) · [Try the notes exercise in your browser](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#example)
 
 Can a successful build prove a note survived a restart? The exercise needs no GitHub account or installation. To try the skill in your own Codex project, review the text, then copy the single file to `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. No converter, agent log or paid checker is required.
@@ -88,6 +90,19 @@ The SHA-256 of the HTML file for version 1.0 is `c0e6dbeeb4090d18dcf45803bd35660
 
 **[Both files exist, but the checker says evidence_outside_root](FILE-CHECK.md#why-evidence_outside_root-appears)**. Try one record with two notes. See how changing the working directory differs from moving the JSON.
 
+### One path, four different findings
+
+These fictional cases use `evidence/result.txt` and Agent Run Audit 0.2.3. You can [inspect all five cases](FILE-CHECK.md) without buying the checker.
+
+| Case | File contents | Expected SHA-256 supplied? | File result |
+| --- | --- | --- | --- |
+| B | Missing file | No | `evidence_unavailable` |
+| C | `24` | No | `hash_not_supplied` |
+| D | `24` | Yes, for `42` | `hash_mismatch` |
+| E | `42` | Yes, for `42` | `expected_hash_matched = true` |
+
+C and D have identical file contents. Only D has a reference to compare against. Use a hash from a trusted copy of the expected file. A match tells you the bytes agree with that reference. You still decide whether the result is correct. Two separate warnings about unspecified agents and models remain in all four reports.
+
 [Compare two fictional reports for free](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en). One report has a missing file. The other shows what changes when it becomes readable.
 
 We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EUR once** for personal, non-commercial use. That separate local checker uses Node.js 20 or later and checks a prepared record and its file references. It cannot judge the contents of your work. The free converter above works independently.
@@ -95,6 +110,8 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 ## Deutsch
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
+
+**Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
 
 **[Vor dem Codex-Lauf eine Prüfliste planen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#install)** · [Kostenlosen Skill lesen](skills/plan-run-evidence/SKILL.md) · [Notiz-App im Browser durchspielen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#probe)
 
@@ -123,7 +140,18 @@ Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und 
 
 **[Beide Dateien sind da. Woher kommt evidence_outside_root?](FILE-CHECK.md#was-evidence_outside_root-bedeutet)** Prüfen Sie zwei Notizen mit einem Datensatz und vergleichen Sie, was beim Verschieben der JSON-Datei passiert.
 
-Für eine einzelne Notiz genügt meist ein Blick in die Datei. Bei vielen Dateien kann ein automatischer Abgleich helfen. In der Übung lässt sich die Datei öffnen, enthält aber `24` statt `42`. Damit der Prüfer den Unterschied erkennt, braucht er den vorher festgelegten SHA-256-Wert der erwarteten Datei.
+### Ein Pfad, vier unterschiedliche Ergebnisse
+
+Die fiktiven Fälle verwenden `evidence/result.txt` und Agent Run Audit 0.2.3. [Alle fünf Beispiele](FILE-CHECK.md#deutsch) können Sie ohne Kauf nachvollziehen.
+
+| Fall | Dateiinhalt | Sollwert für SHA-256 angegeben? | Dateiergebnis |
+| --- | --- | --- | --- |
+| B | Datei fehlt | Nein | `evidence_unavailable` |
+| C | `24` | Nein | `hash_not_supplied` |
+| D | `24` | Ja, für `42` | `hash_mismatch` |
+| E | `42` | Ja, für `42` | `expected_hash_matched = true` |
+
+In C und D steht dasselbe in der Datei. Erst in D hat der Prüfer einen Vergleichswert. Nehmen Sie dafür die SHA-256-Prüfsumme einer verlässlichen Kopie der erwarteten Datei. Ein Treffer bestätigt die Übereinstimmung der Bytes mit dieser Vorlage. Die fachliche Bewertung bleibt bei Ihnen. In allen vier Berichten bleiben zwei Warnungen, weil die erwarteten Agenten und Modelle nicht angegeben wurden.
 
 Wir bieten [Agent Run Audit auf Payhip](https://payhip.com/b/hwcBJ) für **einmalig 19 EUR** zur persönlichen, nicht gewerblichen Nutzung an. Das Paket prüft eine vorbereitete JSON-Datei und ihre Dateiverweise lokal mit Node.js ab Version 20. Die fachliche Bewertung übernehmen Sie selbst. Der kostenlose Konverter funktioniert unabhängig davon.
 
