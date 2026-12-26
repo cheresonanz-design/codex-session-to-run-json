@@ -6,6 +6,14 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
+**[Plan a check before you run Codex](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#install)** · [Read the free skill](skills/plan-run-evidence/SKILL.md) · [Try the notes exercise in your browser](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#example)
+
+Can a successful build prove a note survived a restart? The exercise needs no GitHub account or installation. To try the skill in your own Codex project, review the text, then copy the single file to `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. No converter, agent log or paid checker is required.
+
+1. Ask Codex `$plan-run-evidence Plan separate checks for a note's title and body after restart, and for a complete text export. Give me only a checklist. Do not edit files.`
+2. Continue with this fictional observation. `After restart, the title was correct. I did not inspect the body in the app. The text export contained the title but omitted the expected body. Reassess the same checks from these facts alone.`
+3. Compare the conclusion. The title is supported, the body after restart is unverified, and the export failed. A missing body in the export alone cannot tell you what was saved in the app.
+
 **[Empty file after codex exec -o?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-output-last-message)** Check the process status and saved text before passing it on. The [standalone script](check-final-message.mjs) runs locally on Node.js 20 or later. Use a fresh path for each run. It cannot determine whether an answer is current or correct.
 
 **[Missing tool output after an interrupted Codex session?](TOOL-OUTPUT.md)** Find the call by line number. Save the [separate offline checker](tool-output-check.html) with **Download raw file**. Try both examples before choosing a log. No upload required.
@@ -87,6 +95,14 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 ## Deutsch
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
+
+**[Vor dem Codex-Lauf eine Prüfliste planen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#install)** · [Kostenlosen Skill lesen](skills/plan-run-evidence/SKILL.md) · [Notiz-App im Browser durchspielen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#probe)
+
+Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Browserübung funktioniert ohne GitHub-Konto und ohne Installation. Für den Skill im eigenen Codex-Projekt lesen Sie zuerst den Text und kopieren dann die einzelne Datei nach `.agents/skills/plan-run-evidence/SKILL.md`. Lassen Sie einen gleichnamigen Skill unverändert. Konverter, eigene Protokolle und Kaufpaket sind für die Übung entbehrlich.
+
+1. Fragen Sie Codex `$plan-run-evidence Plane getrennte Prüfungen für Titel und Inhalt einer Notiz nach dem Neustart und für einen vollständigen Textexport. Nur eine Prüfliste im Chat. Ändere keine Dateien.`
+2. Ergänzen Sie diese fiktive Beobachtung. `Nach dem Neustart stimmte der Titel. Den Inhalt habe ich in der App nicht geprüft. Im Textexport stand nur der Titel, der erwartete Inhalt fehlte. Bewerte dieselben Punkte nur anhand dieser Angaben.`
+3. Vergleichen Sie das Ergebnis. Der Titel ist belegt, der Inhalt nach dem Neustart bleibt ungeprüft, der Export ist fehlgeschlagen. Aus der unvollständigen Exportdatei allein lässt sich der Speicherstand der App nicht ableiten.
 
 **[Ist die letzte Antwort von Codex leer?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-ausgabedatei-pruefen)** Prüfen Sie vor der Weiterverarbeitung den Exitcode und den gespeicherten Text. Das [separate Skript](check-final-message.mjs) läuft lokal mit Node.js ab Version 20. Verwenden Sie für jeden Lauf einen neuen Dateinamen. Es erkennt weder veraltete Inhalte noch fachliche Fehler.
 
