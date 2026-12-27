@@ -20,6 +20,8 @@ Can a successful build prove a note survived a restart? The exercise needs no Gi
 
 **[Missing tool output after an interrupted Codex session?](TOOL-OUTPUT.md)** Find the call by line number. Save the [separate offline checker](tool-output-check.html) with **Download raw file**. Try both examples before choosing a log. No upload required.
 
+**[How can a stale output file pass a SHA-256 check?](STALE-OUTPUT.md)** A Codex run stops before writing anything. An old file still passes. Try four cases with one `run.json` record and see which claim the check supports.
+
 **[Why did my file go missing after I moved run.json?](FILE-CHECK.md)** Predict which note the record points to, then compare five results. You can try it right here on GitHub.
 
 [Download all five fictional cases (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) and open folders A–E. Only JSON and text files are included.
@@ -125,6 +127,8 @@ Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Bro
 **[Ist die letzte Antwort von Codex leer?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-ausgabedatei-pruefen)** Prüfen Sie vor der Weiterverarbeitung den Exitcode und den gespeicherten Text. Das [separate Skript](check-final-message.mjs) läuft lokal mit Node.js ab Version 20. Verwenden Sie für jeden Lauf einen neuen Dateinamen. Es erkennt weder veraltete Inhalte noch fachliche Fehler.
 
 **[Fehlt nach einem Abbruch eine Tool-Ausgabe?](TOOL-OUTPUT.md#deutsch)** Finden Sie die Zeile mit dem offenen Aufruf. Speichern Sie den [separaten Offline-Prüfer](tool-output-check.html) über **Download raw file**. Beide Beispiele funktionieren ohne eigene Datei.
+
+**[Warum besteht eine alte Datei die SHA-256-Prüfung?](STALE-OUTPUT.md#deutsch)** Ein Codex-Lauf bricht vor dem Schreiben ab. Der Prüfer findet trotzdem das erwartete Ergebnis. Vier Fälle mit demselben `run.json` zeigen, was sich daraus ableiten lässt.
 
 **[Warum fehlt meine Datei nach dem Kopieren?](FILE-CHECK.md#deutsch)** Sehen Sie sich drei Ordner mit zwei unterschiedlichen Notizen an und vergleichen Sie fünf Prüfergebnisse direkt auf GitHub.
 
