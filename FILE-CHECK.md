@@ -115,6 +115,8 @@ All four checks give zero warnings. In B, the original paths point to subfolders
 node ..\audit-kit\skills\agent-run-audit\scripts\audit.mjs --input .\two-files.json --out .\pair-report
 ```
 
+**Why is there no hash for a large file?** Agent Run Audit 0.2.3 accepts up to 5 MiB for `run.json` and 10 MiB for each file it references. At 10,485,761 bytes the checker reports `evidence_too_large` and skips that file’s hash. [Check both limits using only a byte count](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#evidence-size).
+
 **One note?** Check its location and open it yourself. **Several files to check each time?** [Compare two free example reports](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en) before deciding whether you need [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ). We sell it for **19 EUR once** for personal, non-commercial use. It requires Node.js 20 or later.
 
 ## Deutsch
@@ -202,6 +204,8 @@ Alle vier Prüfungen ergeben null Warnungen. In B zeigen die ursprünglichen Pfa
 ```powershell
 node ..\audit-kit\skills\agent-run-audit\scripts\audit.mjs --input .\two-files.json --out .\pair-report
 ```
+
+**Warum fehlt die Prüfsumme einer großen Datei?** Agent Run Audit 0.2.3 erlaubt bis zu 5 MiB für die `run.json` und 10 MiB je verknüpfter Datei. Ab 10.485.761 Byte meldet der Prüfer `evidence_too_large` und überspringt die Prüfsumme dieser Datei. [Beide Grenzen mit einer Bytezahl prüfen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#evidence-size).
 
 Für eine einzelne Notiz reichen Ordneransicht und Texteditor. Wer regelmäßig viele Dateien prüft, kann zuerst [zwei kostenlose Musterberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de). Wir bieten [Agent Run Audit auf Payhip](https://payhip.com/b/hwcBJ) für **einmalig 19 EUR** zur persönlichen, nicht gewerblichen Nutzung an. Voraussetzung ist Node.js ab Version 20.
 
