@@ -17,6 +17,28 @@ For your own check, use a copy of one finished session. File selection is availa
 
 A missing record can also mean you have only part of the log. A pair only confirms the presence and order of two matching records. Even an empty string or an error can count as an output. Read the indicated lines locally and check the actual result.
 
+## The tool returned 42. Did the Codex turn finish?
+
+Save this **fictional** example as `card.jsonl` in UTF-8. Open the saved file in the [tool output checker](tool-output-check.html) and the [turn converter](codex-jsonl-1.0.html) separately. Download both HTML files first and open them locally.
+
+```jsonl
+{"type":"event_msg","timestamp":"2026-12-01T10:00:00Z","payload":{"type":"task_started","turn_id":"demo"}}
+{"type":"turn_context","timestamp":"2026-12-01T10:00:01Z","payload":{"turn_id":"demo","model":"example-model"}}
+{"type":"response_item","timestamp":"2026-12-01T10:00:02Z","payload":{"type":"function_call","name":"read_card","arguments":"{}","call_id":"card"}}
+{"type":"response_item","timestamp":"2026-12-01T10:00:03Z","payload":{"type":"function_call_output","call_id":"card","output":"42"}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:04Z","payload":{"type":"task_complete","turn_id":"other"}}
+```
+
+The checker pairs lines 3 and 4 by `call_id`. The converter looks for the same `turn_id` on lines 1, 2 and 5. Try these three versions of the example. Reselect the file in both tools after each change.
+
+| Last line of the fictional file | Tool pairs | Turns available to export |
+|---|---:|---:|
+| As shown, ending with `other` | 1 | 0 |
+| Keep only lines 1–4 | 1 | 0 |
+| Restore line 5 and change `other` to `demo` | 1 | 1 |
+
+Only change the example. Keep real logs intact. If a completion is missing, check whether the session is still running and inspect the actual result before trying again. Even a matching completion cannot tell you whether 42 is the right value.
+
 Once you have verified the outcome, [record a completed step](README.md) or [compare file evidence](FILE-CHECK.md). The [Agent Run Audit walkthrough](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en) uses a prepared run.json.
 
 ## Deutsch
@@ -37,6 +59,28 @@ Beim Schreiben einer Karte bricht der Lauf ab. Soll der Befehl noch einmal laufe
 Verwenden Sie eine Kopie einer einzelnen beendeten Sitzung. Die Dateiauswahl ist nur beim Öffnen von der Festplatte verfügbar. Sie sehen Zeilennummern und feste Bezeichnungen. Argumente, Kennungen und Ausgabetexte bleiben verborgen. Der Prüfer überträgt und verändert das Protokoll nicht und wiederholt keine Befehle. Geben Sie Originalprotokolle nicht weiter.
 
 Ein unvollständiger Ausschnitt kann wie eine fehlende Antwort aussehen. Ein Paar belegt nur zwei passende Einträge in der richtigen Reihenfolge. Auch ein leerer Text oder eine Fehlermeldung zählt als Ausgabe. Lesen Sie die betreffenden Zeilen lokal und prüfen Sie das tatsächliche Ergebnis.
+
+### Das Tool liefert 42. Ist der Codex-Schritt abgeschlossen?
+
+Speichern Sie dieses **fiktive** Beispiel als `card.jsonl` in UTF-8. Laden Sie den [Ausgabeprüfer](tool-output-check.html) und den [Konverter](codex-jsonl-1.0.html) als HTML-Dateien herunter. Öffnen Sie beide lokal im Browser und wählen Sie in jedem Werkzeug die Beispieldatei aus.
+
+```jsonl
+{"type":"event_msg","timestamp":"2026-12-01T10:00:00Z","payload":{"type":"task_started","turn_id":"demo"}}
+{"type":"turn_context","timestamp":"2026-12-01T10:00:01Z","payload":{"turn_id":"demo","model":"example-model"}}
+{"type":"response_item","timestamp":"2026-12-01T10:00:02Z","payload":{"type":"function_call","name":"read_card","arguments":"{}","call_id":"card"}}
+{"type":"response_item","timestamp":"2026-12-01T10:00:03Z","payload":{"type":"function_call_output","call_id":"card","output":"42"}}
+{"type":"event_msg","timestamp":"2026-12-01T10:00:04Z","payload":{"type":"task_complete","turn_id":"other"}}
+```
+
+Der Ausgabeprüfer ordnet Zeile 3 und 4 über die `call_id` einander zu. Der Konverter sucht in den Zeilen 1, 2 und 5 dieselbe `turn_id`. Probieren Sie die drei Varianten aus. Wählen Sie die Datei nach jeder Änderung in beiden Werkzeugen erneut aus.
+
+| Ende der Beispieldatei | Aufrufpaare | Exportierbare Schritte |
+|---|---:|---:|
+| Wie oben mit `other` | 1 | 0 |
+| Nur Zeilen 1 bis 4 | 1 | 0 |
+| Zeile 5 wieder einsetzen und `other` durch `demo` ersetzen | 1 | 1 |
+
+Ändern Sie nur das Beispiel. Lassen Sie echte Protokolle unverändert. Fehlt der Abschluss, prüfen Sie vor einem erneuten Versuch, ob die Sitzung noch läuft und welches Ergebnis tatsächlich vorliegt. Auch bei passender Abschlusszeile bleibt zu prüfen, ob 42 der richtige Wert ist.
 
 Anschließend können Sie [einen abgeschlossenen Schritt festhalten](README.md#deutsch) oder [Dateinachweise vergleichen](FILE-CHECK.md#deutsch). Die [Anleitung zu Agent Run Audit](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) arbeitet mit einer vorbereiteten run.json.
 
