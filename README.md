@@ -2,7 +2,7 @@
 
 Turn one completed step from a saved Codex session into a small record you can inspect. The offline HTML file reads the recorded times and model label. You describe the task, decide whether it worked and can add a relative file path.
 
-**[Download the offline helper (ZIP, 7 KB)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip)** · [Check your format without uploading a log](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check) · [Deutsch](#deutsch)
+**[Download the offline helper (ZIP, 7 KB)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip)** · [Try a fictional example](#try-it-with-fictional-data) · [Check your format without uploading a log](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check) · [Deutsch](#deutsch)
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
@@ -10,7 +10,29 @@ Free for personal use. No sign-in, API key, browser extension or purchase requir
 
 **[Plan a check before you run Codex](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#install)** · [Read the free skill](skills/plan-run-evidence/SKILL.md) · [Try the notes exercise in your browser](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#example)
 
-Can a successful build prove a note survived a restart? The exercise needs no GitHub account or installation. To try the skill in your own Codex project, review the text, then copy the single file to `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. No converter, agent log or paid checker is required.
+**Try it in your browser.** Can a successful build prove a note survived a restart? The exercise needs no GitHub account, installation or personal logs.
+
+**Optional Codex skill.** Read the skill first. From its GitHub page, use **Download raw file**. Create `.agents/skills/plan-run-evidence/` at your Git project root and save the file there as `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. Alternatively, use the commands below.
+
+<details>
+<summary>Seeing “no skills found” in GitHub CLI? Install the skill in one project.</summary>
+
+In our test, GitHub CLI 2.103.3 picked the older `v1.0` release, which predates the skill. With GitHub CLI and `gh skill` available, open a terminal at your Git project root and review this specific revision first.
+
+```sh
+gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@bab8646b1e1ccf8580c7756bc7947663737d1b13
+```
+
+If the project does not already have this skill and you accept its instructions, install the same revision. Then look for `plan-run-evidence` in the project list.
+
+```sh
+gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin bab8646b1e1ccf8580c7756bc7947663737d1b13 --agent codex --scope project
+gh skill list --agent codex --scope project
+```
+
+</details>
+
+**After installation**, open a new Codex session in that project. Try both prompts in the same conversation.
 
 1. Ask Codex `$plan-run-evidence Plan separate checks for a note's title and body after restart, and for a complete text export. Give me only a checklist. Do not edit files.`
 2. Continue with this fictional observation. `After restart, the title was correct. I did not inspect the body in the app. The text export contained the title but omitted the expected body. Reassess the same checks from these facts alone.`
@@ -118,9 +140,39 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 
 **Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
 
+1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
+2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
+3. Über **JSON speichern** erhalten Sie `fictional-run.json`. Für eigene Daten verwenden Sie eine Kopie einer abgeschlossenen Sitzung mit nur einem Agenten. Verwenden Sie keine vertraulichen Angaben in der Aufgabe oder im Dateipfad. Bewahren Sie Protokoll und Export außerhalb des Repositorys auf. Geben Sie die Dateien niemals öffentlich weiter.
+4. Öffnen Sie den [kostenlosen Formatcheck](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#audit-format-controls) und wählen Sie `fictional-run.json`. Sie sollten **1 Dateipfad und 0 SHA-256-Vergleichswerte** sehen. Der Browser prüft die Pflichtfelder und zählt den Verweis. Auch wenn `evidence/result.txt` fehlt, erhalten Sie dieses Ergebnis.
+5. Sie können auch [die Prüfsumme einer Vorlage automatisch eintragen lassen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#reference-copy). Im Beispielarchiv mit fünf Fällen weiter unten ist `A/evidence/result.txt` die Vorlage mit dem erwarteten Wert `42`. Bestätigen Sie den Zielpfad und speichern Sie `run-reference.json` in Ordner C neben der ursprünglichen JSON-Datei. Der Gratischeck zählt in der Kopie einen Pfad und eine Prüfsumme. Der lokale Prüfer meldet für die geänderte `24` in C jetzt `hash_mismatch`. Verwenden Sie für eigene Daten eine unabhängig geprüfte frühere Version.
+
+Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode (Englisch)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
+
 **[Vor dem Codex-Lauf eine Prüfliste planen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#install)** · [Kostenlosen Skill lesen](skills/plan-run-evidence/SKILL.md) · [Notiz-App im Browser durchspielen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#probe)
 
-Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Browserübung funktioniert ohne GitHub-Konto und ohne Installation. Für den Skill im eigenen Codex-Projekt lesen Sie zuerst den Text und kopieren dann die einzelne Datei nach `.agents/skills/plan-run-evidence/SKILL.md`. Lassen Sie einen gleichnamigen Skill unverändert. Konverter, eigene Protokolle und Kaufpaket sind für die Übung entbehrlich.
+**Im Browser ausprobieren.** Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Übung funktioniert ohne GitHub-Konto, Installation und eigene Protokolle.
+
+**Optional in Codex installieren.** Lesen Sie den Skill und wählen Sie auf GitHub **Download raw file**. Legen Sie im Stammverzeichnis Ihres Git-Projekts den Ordner `.agents/skills/plan-run-evidence/` an. Speichern Sie die Datei dort unter `.agents/skills/plan-run-evidence/SKILL.md`. Lassen Sie einen gleichnamigen Skill unverändert. Alternativ können Sie die folgenden Befehle verwenden.
+
+<details>
+<summary>GitHub CLI meldet „no skills found“? So installieren Sie den Skill im Projekt.</summary>
+
+GitHub CLI 2.103.3 wählte im Test automatisch die ältere Version `v1.0`. Der Skill kam erst später dazu. Wenn Sie GitHub CLI mit `gh skill` installiert haben, öffnen Sie ein Terminal im Stammverzeichnis des Git-Projekts und lesen Sie zuerst die Vorschau der geprüften Version.
+
+```sh
+gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@bab8646b1e1ccf8580c7756bc7947663737d1b13
+```
+
+Wenn der Skill in diesem Projekt noch fehlt und Sie dem Inhalt zustimmen, installieren Sie dieselbe Version. Prüfen Sie danach, ob `plan-run-evidence` in der Projektliste steht.
+
+```sh
+gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin bab8646b1e1ccf8580c7756bc7947663737d1b13 --agent codex --scope project
+gh skill list --agent codex --scope project
+```
+
+</details>
+
+**Nach der Installation** öffnen Sie eine neue Codex-Sitzung in diesem Projekt. Verwenden Sie für beide Eingaben denselben Chat.
 
 1. Fragen Sie Codex `$plan-run-evidence Plane getrennte Prüfungen für Titel und Inhalt einer Notiz nach dem Neustart und für einen vollständigen Textexport. Nur eine Prüfliste im Chat. Ändere keine Dateien.`
 2. Ergänzen Sie diese fiktive Beobachtung. `Nach dem Neustart stimmte der Titel. Den Inhalt habe ich in der App nicht geprüft. Im Textexport stand nur der Titel, der erwartete Inhalt fehlte. Bewerte dieselben Punkte nur anhand dieser Angaben.`
@@ -137,14 +189,6 @@ Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Bro
 **[Warum fehlt meine Datei nach dem Kopieren?](FILE-CHECK.md#deutsch)** Sehen Sie sich drei Ordner mit zwei unterschiedlichen Notizen an und vergleichen Sie fünf Prüfergebnisse direkt auf GitHub.
 
 [Fünf fiktive Fälle herunterladen (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) und die Ordner A bis E öffnen. Das Archiv enthält ausschließlich JSON- und Textdateien.
-
-1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
-2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
-3. Über **JSON speichern** erhalten Sie `fictional-run.json`. Für eigene Daten verwenden Sie eine Kopie einer abgeschlossenen Sitzung mit nur einem Agenten. Verwenden Sie keine vertraulichen Angaben in der Aufgabe oder im Dateipfad. Bewahren Sie Protokoll und Export außerhalb des Repositorys auf. Geben Sie die Dateien niemals öffentlich weiter.
-4. Öffnen Sie den [kostenlosen Formatcheck](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#audit-format-controls) und wählen Sie `fictional-run.json`. Sie sollten **1 Dateipfad und 0 SHA-256-Vergleichswerte** sehen. Der Browser prüft die Pflichtfelder und zählt den Verweis. Auch wenn `evidence/result.txt` fehlt, erhalten Sie dieses Ergebnis.
-5. Sie können auch [die Prüfsumme einer Vorlage automatisch eintragen lassen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#reference-copy). Im Beispielarchiv mit fünf Fällen weiter unten ist `A/evidence/result.txt` die Vorlage mit dem erwarteten Wert `42`. Bestätigen Sie den Zielpfad und speichern Sie `run-reference.json` in Ordner C neben der ursprünglichen JSON-Datei. Der Gratischeck zählt in der Kopie einen Pfad und eine Prüfsumme. Der lokale Prüfer meldet für die geänderte `24` in C jetzt `hash_mismatch`. Verwenden Sie für eigene Daten eine unabhängig geprüfte frühere Version.
-
-Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode (Englisch)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
 
 ### Wann lohnt sich die zusätzliche Prüfung?
 
