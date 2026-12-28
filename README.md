@@ -12,21 +12,21 @@ Free for personal use. No sign-in, API key, browser extension or purchase requir
 
 **Try it in your browser.** Can a successful build prove a note survived a restart? The exercise needs no GitHub account, installation or personal logs.
 
-**Optional Codex skill.** Read the skill first. From its GitHub page, use **Download raw file**. Create `.agents/skills/plan-run-evidence/` at your Git project root and save the file there as `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. Alternatively, use the commands below.
+**Install the optional skill without GitHub CLI.** Review the skill above, then [download the skill ZIP (2 KB)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.1/plan-run-evidence-1.0.zip). Extract it into `.agents/skills/` at the root of your Git project. Check that the file is at `.agents/skills/plan-run-evidence/SKILL.md`. Keep any existing skill of that name intact. You can skip the commands below.
 
 <details>
-<summary>Seeing “no skills found” in GitHub CLI? Install the skill in one project.</summary>
+<summary>Prefer GitHub CLI? Preview and install v1.1 in this project.</summary>
 
-In our test, GitHub CLI 2.103.3 picked the older `v1.0` release, which predates the skill. With GitHub CLI and `gh skill` available, open a terminal at your Git project root and review this specific revision first.
+If you saw “no skills found” with `v1.0`, that release only had the converter. The skill is included in `v1.1`. The unpinned install now works in GitHub CLI 2.103.3. To review and install the same release, run these commands from the root of your Git project.
 
 ```sh
-gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@bab8646b1e1ccf8580c7756bc7947663737d1b13
+gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@v1.1
 ```
 
 If the project does not already have this skill and you accept its instructions, install the same revision. Then look for `plan-run-evidence` in the project list.
 
 ```sh
-gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin bab8646b1e1ccf8580c7756bc7947663737d1b13 --agent codex --scope project
+gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin v1.1 --agent codex --scope project
 gh skill list --agent codex --scope project
 ```
 
@@ -152,21 +152,21 @@ Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und 
 
 **Im Browser ausprobieren.** Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Übung funktioniert ohne GitHub-Konto, Installation und eigene Protokolle.
 
-**Optional in Codex installieren.** Lesen Sie den Skill und wählen Sie auf GitHub **Download raw file**. Legen Sie im Stammverzeichnis Ihres Git-Projekts den Ordner `.agents/skills/plan-run-evidence/` an. Speichern Sie die Datei dort unter `.agents/skills/plan-run-evidence/SKILL.md`. Lassen Sie einen gleichnamigen Skill unverändert. Alternativ können Sie die folgenden Befehle verwenden.
+**Optional ohne GitHub CLI installieren.** Lesen Sie den Skill oben und [laden Sie das Skill-ZIP herunter (2 KB)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.1/plan-run-evidence-1.0.zip). Entpacken Sie es im Stammverzeichnis Ihres Git-Projekts unter `.agents/skills/`. Die Datei sollte danach unter `.agents/skills/plan-run-evidence/SKILL.md` liegen. Lassen Sie einen gleichnamigen Skill unverändert. Die folgenden Befehle können Sie dann überspringen.
 
 <details>
-<summary>GitHub CLI meldet „no skills found“? So installieren Sie den Skill im Projekt.</summary>
+<summary>Lieber mit GitHub CLI installieren? Vorschau und Einrichtung von v1.1 im Projekt.</summary>
 
-GitHub CLI 2.103.3 wählte im Test automatisch die ältere Version `v1.0`. Der Skill kam erst später dazu. Wenn Sie GitHub CLI mit `gh skill` installiert haben, öffnen Sie ein Terminal im Stammverzeichnis des Git-Projekts und lesen Sie zuerst die Vorschau der geprüften Version.
+Die Meldung „no skills found“ bei `v1.0` lag am fehlenden Skill in der älteren Ausgabe. Seit `v1.1` funktioniert die Installation auch ohne Versionsangabe mit GitHub CLI 2.103.3. Mit den folgenden Befehlen prüfen und installieren Sie gezielt v1.1. Öffnen Sie dafür ein Terminal im Stammverzeichnis Ihres Git-Projekts.
 
 ```sh
-gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@bab8646b1e1ccf8580c7756bc7947663737d1b13
+gh skill preview cheresonanz-design/codex-session-to-run-json plan-run-evidence@v1.1
 ```
 
 Wenn der Skill in diesem Projekt noch fehlt und Sie dem Inhalt zustimmen, installieren Sie dieselbe Version. Prüfen Sie danach, ob `plan-run-evidence` in der Projektliste steht.
 
 ```sh
-gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin bab8646b1e1ccf8580c7756bc7947663737d1b13 --agent codex --scope project
+gh skill install cheresonanz-design/codex-session-to-run-json plan-run-evidence --pin v1.1 --agent codex --scope project
 gh skill list --agent codex --scope project
 ```
 
