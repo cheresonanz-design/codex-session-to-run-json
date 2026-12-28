@@ -22,6 +22,8 @@ Can a successful build prove a note survived a restart? The exercise needs no Gi
 
 **[How can a stale output file pass a SHA-256 check?](STALE-OUTPUT.md)** A Codex run stops before writing anything. An old file still passes. Try four cases with one `run.json` record and see which claim the check supports.
 
+**[Why can a failed task still get exit code 0?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#exit-code)** A fictional agent was asked to export a note. Switch between four reported statuses to see when Agent Run Audit 0.2.3 warns and when it returns an error. The exit code shown belongs to the checker. If you use `codex exec`, verify the outcome separately. You choose the status in the converter.
+
 **[Why did my file go missing after I moved run.json?](FILE-CHECK.md)** Predict which note the record points to, then compare five results. You can try it right here on GitHub.
 
 [Download all five fictional cases (ZIP)](https://raw.githubusercontent.com/cheresonanz-design/codex-session-to-run-json/main/file-check-examples.zip) and open folders A–E. Only JSON and text files are included.
@@ -129,6 +131,8 @@ Belegt ein erfolgreicher Build, dass eine Notiz den Neustart übersteht? Die Bro
 **[Fehlt nach einem Abbruch eine Tool-Ausgabe?](TOOL-OUTPUT.md#deutsch)** Finden Sie die Zeile mit dem offenen Aufruf. Speichern Sie den [separaten Offline-Prüfer](tool-output-check.html) über **Download raw file**. Beide Beispiele funktionieren ohne eigene Datei.
 
 **[Warum besteht eine alte Datei die SHA-256-Prüfung?](STALE-OUTPUT.md#deutsch)** Ein Codex-Lauf bricht vor dem Schreiben ab. Der Prüfer findet trotzdem das erwartete Ergebnis. Vier Fälle mit demselben `run.json` zeigen, was sich daraus ableiten lässt.
+
+**[Warum kann ein Prüfer trotz Fehlschlag Exit 0 melden?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#exit-code)** Ein fiktiver Agent sollte eine Notiz exportieren. Wechseln Sie zwischen vier Statuswerten und sehen Sie, wann Agent Run Audit 0.2.3 warnt oder einen Fehler meldet. Der Exitcode gehört zum Prüfer. Kontrollieren Sie bei `codex exec` den Ausgang der Aufgabe separat. Den Status im Konverter wählen Sie selbst.
 
 **[Warum fehlt meine Datei nach dem Kopieren?](FILE-CHECK.md#deutsch)** Sehen Sie sich drei Ordner mit zwei unterschiedlichen Notizen an und vergleichen Sie fünf Prüfergebnisse direkt auf GitHub.
 
