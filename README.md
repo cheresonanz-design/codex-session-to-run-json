@@ -6,6 +6,24 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
+**[Try the free example before you install anything](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en)**. Both agents say they succeeded. One file is missing. In “When are only warnings left?”, tick the first two boxes. Why does Agent Run Audit return `Exit 0` with two warnings?
+
+<details>
+<summary>Check your answer against the four steps</summary>
+
+This fictional run expects two files and two agents reporting model A. Each row keeps the previous changes.
+
+| Change | Errors | Warnings | Exit code |
+| --- | ---: | ---: | ---: |
+| Start with one file and models A and B | 3 | 1 | 2 |
+| Restore the second file | 2 | 2 | 2 |
+| Both agents now report A | 0 | 2 | 0 |
+| Supply matching SHA-256 values for both files | 0 | 0 | 0 |
+
+Restoring the second file clears one error. Now both files are readable, and each lacks a reference hash. Those two warnings remain when the model labels match. Even a clean report leaves you to judge whether the work is correct.
+
+</details>
+
 **Right file, wrong contents?** In our example the file opens but contains `24` instead of `42`. You can check one file by hand. For repeated checks, [compare the free tools with Agent Run Audit (19 EUR once)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#price-fit-en). The paid checker compares files to hashes you supply. It requires Node.js 20 or later and is for personal, non-commercial use.
 
 **[Plan a check before you run Codex](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#install)** · [Read the free skill](skills/plan-run-evidence/SKILL.md) · [Try the notes exercise in your browser](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#example)
@@ -134,13 +152,29 @@ These fictional cases use `evidence/result.txt` and Agent Run Audit 0.2.3. You c
 
 C and D have identical file contents. Only D has a reference to compare against. Use a hash from a trusted copy of the expected file. A match tells you the bytes agree with that reference. You still decide whether the result is correct. Two separate warnings about unspecified agents and models remain in all four reports.
 
-[Compare two fictional reports for free](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en). One report has a missing file. The other shows what changes when it becomes readable.
-
 We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EUR once** for personal, non-commercial use. That separate local checker uses Node.js 20 or later and checks a prepared record and its file references. It cannot judge the contents of your work. The free converter above works independently.
 
 ## Deutsch
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
+
+**[Kostenloses Beispiel ohne Installation ausprobieren](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de)**. Beide Agenten melden Erfolg. Eine Datei fehlt. Setzen Sie unter „Wann bleiben nur noch Warnungen?“ die ersten beiden Häkchen. Warum meldet Agent Run Audit jetzt `Exit 0` und zwei Warnungen?
+
+<details>
+<summary>Die Lösung in vier Schritten ansehen</summary>
+
+Im fiktiven Beispiel werden zwei Dateien und zweimal die Modellangabe A erwartet. Jede Zeile baut auf dem vorherigen Schritt auf.
+
+| Änderung | Fehler | Warnungen | Exitcode |
+| --- | ---: | ---: | ---: |
+| Eine Datei vorhanden, die Agenten melden A und B | 3 | 1 | 2 |
+| Die zweite Datei ist wieder da | 2 | 2 | 2 |
+| Beide Agenten melden jetzt A | 0 | 2 | 0 |
+| Für beide Dateien liegen passende SHA-256-Werte vor | 0 | 0 | 0 |
+
+Mit der zweiten Datei entfällt ein Fehler. Jetzt sind beide Dateien lesbar und für jede fehlt die erwartete Prüfsumme. Diese zwei Warnungen bleiben, wenn die Modellangaben stimmen. Ob die Arbeit fachlich richtig ist, beurteilen Sie auch bei einem Bericht ohne Warnungen selbst.
+
+</details>
 
 **Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
 
@@ -150,7 +184,7 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 4. Öffnen Sie den [kostenlosen Formatcheck](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#audit-format-controls) und wählen Sie `fictional-run.json`. Sie sollten **1 Dateipfad und 0 SHA-256-Vergleichswerte** sehen. Der Browser prüft die Pflichtfelder und zählt den Verweis. Auch wenn `evidence/result.txt` fehlt, erhalten Sie dieses Ergebnis.
 5. Sie können auch [die Prüfsumme einer Vorlage automatisch eintragen lassen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#reference-copy). Im Beispielarchiv mit fünf Fällen weiter unten ist `A/evidence/result.txt` die Vorlage mit dem erwarteten Wert `42`. Bestätigen Sie den Zielpfad und speichern Sie `run-reference.json` in Ordner C neben der ursprünglichen JSON-Datei. Der Gratischeck zählt in der Kopie einen Pfad und eine Prüfsumme. Der lokale Prüfer meldet für die geänderte `24` in C jetzt `hash_mismatch`. Verwenden Sie für eigene Daten eine unabhängig geprüfte frühere Version.
 
-Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode (Englisch)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check). [Zwei fiktive Prüfberichte vergleichen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de) können Sie ebenfalls kostenlos.
+Die kostenlose Hilfe für den persönlichen Gebrauch übernimmt Zeitstempel und Modellangabe. Sie selbst beurteilen das Ergebnis. Für die Ausgabe aus `codex exec --json` eignet sich die [interaktive Übung zum Exitcode (Englisch)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-jsonl-check#command-check).
 
 **[Vor dem Codex-Lauf eine Prüfliste planen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#install)** · [Kostenlosen Skill lesen](skills/plan-run-evidence/SKILL.md) · [Notiz-App im Browser durchspielen](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-lauf-pruefen#probe)
 
