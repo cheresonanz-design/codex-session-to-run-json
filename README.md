@@ -6,6 +6,8 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
+**Right file, wrong contents?** In our example the file opens but contains `24` instead of `42`. You can check one file by hand. For repeated checks, [compare the free tools with Agent Run Audit (19 EUR once)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#price-fit-en). The paid checker compares files to hashes you supply. It requires Node.js 20 or later and is for personal, non-commercial use.
+
 **[Try the free example before you install anything](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#en)**. Both agents say they succeeded. One file is missing. In “When are only warnings left?”, tick the first two boxes. Why does Agent Run Audit return `Exit 0` with two warnings?
 
 <details>
@@ -23,8 +25,6 @@ This fictional run expects two files and two agents reporting model A. Each row 
 Restoring the second file clears one error. Now both files are readable, and each lacks a reference hash. Those two warnings remain when the model labels match. Even a clean report leaves you to judge whether the work is correct.
 
 </details>
-
-**Right file, wrong contents?** In our example the file opens but contains `24` instead of `42`. You can check one file by hand. For repeated checks, [compare the free tools with Agent Run Audit (19 EUR once)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#price-fit-en). The paid checker compares files to hashes you supply. It requires Node.js 20 or later and is for personal, non-commercial use.
 
 **[Plan a check before you run Codex](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#install)** · [Read the free skill](skills/plan-run-evidence/SKILL.md) · [Try the notes exercise in your browser](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-evidence-plan#example)
 
@@ -158,6 +158,8 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
 
+**Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
+
 **[Kostenloses Beispiel ohne Installation ausprobieren](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-demo#de)**. Beide Agenten melden Erfolg. Eine Datei fehlt. Setzen Sie unter „Wann bleiben nur noch Warnungen?“ die ersten beiden Häkchen. Warum meldet Agent Run Audit jetzt `Exit 0` und zwei Warnungen?
 
 <details>
@@ -175,8 +177,6 @@ Im fiktiven Beispiel werden zwei Dateien und zweimal die Modellangabe A erwartet
 Mit der zweiten Datei entfällt ein Fehler. Jetzt sind beide Dateien lesbar und für jede fehlt die erwartete Prüfsumme. Diese zwei Warnungen bleiben, wenn die Modellangaben stimmen. Ob die Arbeit fachlich richtig ist, beurteilen Sie auch bei einem Bericht ohne Warnungen selbst.
 
 </details>
-
-**Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
 
 1. [ZIP herunterladen](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.0/codex-jsonl-1.0.zip), entpacken und die HTML-Datei lokal öffnen. Bei Bedarf oben **Deutsch** wählen und das Beispiel anschließend neu laden.
 2. **Fiktiven Schritt testen** und **Vorschau erstellen** wählen. Das Beispiel dauert drei Minuten. Der Eintrag für `evidence/result.txt` verweist auf eine Datei, deren Inhalt Sie selbst prüfen müssen.
