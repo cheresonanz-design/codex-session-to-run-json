@@ -42,6 +42,8 @@ gh skill list --agent codex --scope project
 
 **[Valid JSON from the wrong run?](CODEX-OUTPUT-SCHEMA.md)** Try four offline replies with Python 3.10+. The `codex exec --output-schema` example catches a swapped file as `wrong_run` before the next step reads it.
 
+**[Missing subagent in `codex exec --json`?](SPAWN-CHECK.md)** Compare a `collab_tool_call` for `spawn_agent` with the saved rollout. Four fictional examples show why empty `receiver_thread_ids` in a wait event leave the question open. Python 3.10+, offline.
+
 **[Missing tool output after an interrupted Codex session?](TOOL-OUTPUT.md)** Find the call by line number. Save the [separate offline checker](tool-output-check.html) with **Download raw file**. Try both examples before choosing a log. No upload required.
 
 **[How can a stale output file pass a SHA-256 check?](STALE-OUTPUT.md)** A Codex run stops before writing anything. An old file still passes. Try four cases with one `run.json` record and see which claim the check supports.
@@ -183,6 +185,8 @@ gh skill list --agent codex --scope project
 **[Ist die letzte Antwort von Codex leer?](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/codex-ausgabedatei-pruefen)** Prüfen Sie vor der Weiterverarbeitung den Exitcode und den gespeicherten Text. Das [separate Skript](check-final-message.mjs) läuft lokal mit Node.js ab Version 20. Verwenden Sie für jeden Lauf einen neuen Dateinamen. Es erkennt weder veraltete Inhalte noch fachliche Fehler.
 
 **[Zwei gültige JSON-Antworten vertauscht?](CODEX-OUTPUT-SCHEMA.md#deutsch)** Testen Sie vier Fälle offline mit Python ab 3.10. Das Beispiel für `codex exec --output-schema` meldet eine fremde Laufkennung als `wrong_run`.
+
+**[Fehlt ein Unteragent in der Codex-Ausgabe?](SPAWN-CHECK.md#deutsch)** Vergleichen Sie den JSONL-Stream mit dem gespeicherten Protokoll. Vier fiktive Beispiele zeigen, warum eine leere Empfängerliste allein keine Antwort gibt. Offline mit Python ab 3.10.
 
 **[Fehlt nach einem Abbruch eine Tool-Ausgabe?](TOOL-OUTPUT.md#deutsch)** Finden Sie die Zeile mit dem offenen Aufruf. Speichern Sie den [separaten Offline-Prüfer](tool-output-check.html) über **Download raw file**. Beide Beispiele funktionieren ohne eigene Datei.
 
