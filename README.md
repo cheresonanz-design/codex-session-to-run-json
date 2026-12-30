@@ -6,7 +6,7 @@ Turn one completed step from a saved Codex session into a small record you can i
 
 Free for personal use. No sign-in, API key, browser extension or purchase required. The file works offline. This is an independent tool from CheDataCheck by VeriTakt Collective.
 
-**[Try a session from start to finish (codex-session-starter-1.2.zip)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.2/codex-session-starter-1.2.zip)** · Open [START-HERE.md](START-HERE.md). Check a fictional log, save `run.json` and see why changing `42` to `24` goes unnoticed. No installation or private log needed.
+**[Try a session from start to finish (codex-session-starter-1.2.zip)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.2/codex-session-starter-1.2.zip)** · Open [START-HERE.md](START-HERE.md). Try the JSONL size check before importing a file. Check a fictional log, save `run.json` and see why changing `42` to `24` goes unnoticed. No installation or private log needed.
 
 **Right file, wrong contents?** In our example the file opens but contains `24` instead of `42`. You can check one file by hand. For repeated checks, [compare the free tools with Agent Run Audit (19 EUR once)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit-en#price-fit-en). The paid checker compares files to hashes you supply. It requires Node.js 20 or later and is for personal, non-commercial use.
 
@@ -160,7 +160,7 @@ We also sell [Agent Run Audit on Payhip](https://payhip.com/b/hwcBJ) for **19 EU
 
 **Einen abgeschlossenen Codex-Schritt lokal in eine run.json übertragen**
 
-**[Mit einer Übungsdatei starten (codex-session-starter-1.2.zip)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.2/codex-session-starter-1.2.zip)** · Folgen Sie der [Kurzanleitung](START-HERE.md#deutsch). Prüfen Sie ein fiktives Protokoll, speichern Sie die `run.json` und testen Sie, warum ein Zahlentausch unbemerkt bleibt. Ohne Installation und ohne eigene Daten.
+**[Mit einer Übungsdatei starten (codex-session-starter-1.2.zip)](https://github.com/cheresonanz-design/codex-session-to-run-json/releases/download/v1.2/codex-session-starter-1.2.zip)** · Folgen Sie der [Kurzanleitung](START-HERE.md#deutsch). Mit dem JSONL-Größencheck sehen Sie vor dem Import, ob die Datei zu groß ist. Prüfen Sie ein fiktives Protokoll, speichern Sie die `run.json` und testen Sie, warum ein Zahlentausch unbemerkt bleibt. Ohne Installation und ohne eigene Daten.
 
 **Richtige Datei, falscher Inhalt?** Im Beispiel lässt sich die Datei öffnen, enthält aber `24` statt `42`. Eine einzelne Datei können Sie von Hand prüfen. Für wiederkehrende Prüfungen können Sie [die Gratiswerkzeuge mit Agent Run Audit vergleichen (einmalig 19 EUR)](https://losbrief-reinigung.alert-crab-1890.chatgpt.site/agent-run-audit?lang=de#price-fit-de). Das Kaufpaket vergleicht Dateien mit Ihren Prüfsummen. Es erfordert Node.js ab Version 20 und ist für die persönliche, nicht gewerbliche Nutzung vorgesehen.
 
