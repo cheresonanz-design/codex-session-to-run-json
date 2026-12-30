@@ -71,8 +71,8 @@ test('Malformed data fails visibly instead of becoming a polished record', () =>
 
 // Exercise the UI event handlers with a minimal in-memory document.
 // This verifies the export logic, not the browser's real file chooser.
-function simulate(protocol, locale = 'en') {
-  const elements = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) =>
+function simulate(protocol, locale = 'en', page = html) {
+  const elements = Object.fromEntries([...page.matchAll(/ id="([^"]+)"/g)].map(([, id]) =>
     [id, {
       dataset: {}, value: '', files: [], checked: false,
       add() {}, replaceChildren() { this.value = '' },
@@ -89,7 +89,7 @@ function simulate(protocol, locale = 'en') {
     URL: { createObjectURL(blob) { elements.blob = blob; return 'blob:example' }, revokeObjectURL() {} },
     Option: class {}
   }
-  runInNewContext(source, env, {timeout: 1000})
+  runInNewContext(page.split('<script>')[1].split('</script>')[0], env, {timeout: 1000})
   return elements
 }
 
@@ -141,4 +141,48 @@ test('Only a local file can be selected and real input needs manual confirmation
   assert.equal(ui.out.hidden, true)
   assert.equal(ui.preview.textContent, '')
   assert.equal(ui.confirm.checked, false)
+})
+
+test('The offline starter imports the same file in both tools in each language', async () => {
+  const sizePage = read('codex-jsonl-size-1.0.html')
+  const js = sizePage.split('<script>')[1].split('</script>')[0]
+  assert.ok(sizePage.includes('sha256-' + createHash('sha256').update(js).digest('base64')))
+  const log = read('example-session.jsonl')
+  assert.equal(log, api.example)
+  assert.equal(read('evidence/result.txt'), '42')
+  const input = Object.assign(new Blob([log]), {name: 'example-session.jsonl'})
+  const guide = read('START-HERE.md')
+  for (const [lang, task, bytes, verdict] of [
+    ['en', 'Write 42 to result.txt', '335 bytes', 'Within both limits'],
+    ['de', '42 in result.txt schreiben', '335 Byte', 'Beide Grenzen eingehalten']
+  ]) {
+    const size = simulate('file:', lang, sizePage)
+    size.file.files = [input]
+    await size.file.onchange()
+    assert.equal(size.verdict.textContent, verdict)
+    assert.equal(size.lineN.textContent, '3')
+    assert.equal(size.sizeN.textContent, bytes)
+    assert.ok(guide.includes(bytes) && guide.includes(task))
+    const ui = simulate('file:', lang)
+    ui.file.files = [input]
+    await ui.file.onchange()
+    assert.equal(ui.record.hidden, false)
+    ui.task.value = task
+    ui.path.value = 'evidence/result.txt'
+    ui.outcome.value = 'succeeded'
+    ui.confirm.checked = true
+    ui.make.onclick()
+    const record = JSON.parse(await ui.blob.text())
+    assert.equal(ui.save.download, 'run.json')
+    assert.equal(record.run_id, 'local-turn-1')
+    assert.equal(record.agents.length, 1)
+    assert.equal(record.agents[0].task, task)
+    assert.equal(record.agents[0].reported_model, 'example-model')
+    assert.equal(record.started_at, '2026-12-01T10:00:00.000Z')
+    assert.equal(Date.parse(record.ended_at) - Date.parse(record.started_at), 180000)
+    assert.deepEqual(record.agents[0].evidence, [{path: 'evidence/result.txt'}])
+    await size.edge.onclick()
+    assert.equal(size.lineN.textContent, lang === 'de' ? '100.001' : '100,001')
+    assert.equal(size.result.dataset.tone, 'bad')
+  }
 })

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hQ+pZUiYf3Fm9zRZEvrRG8oqEW40q4N2TzBhMoImGVI='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex JSONL · Size check / Größenprüfung 1.0</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#143931;background:#f4f7f3;font:1rem/1.53 system-ui,sans-serif;--line:#c8d7ce;--accent:#bbf6d5}
+body{max-width:60rem;margin:auto;padding:0 clamp(1rem,4vw,2.4rem) 2rem;overflow-wrap:anywhere}
+header,.tools,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
+header{padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.02em}.brand b{font:700 1rem monospace;color:#08744d;padding-right:.5rem}
+header button{padding:.38rem .8rem;min-height:2.55rem;font-size:.95rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4.7vw,3.35rem);letter-spacing:-.05em;line-height:1.06;margin:1.7rem 0 .85rem}
+h2{font-size:1.38rem;line-height:1.2;letter-spacing:-.03em}p{max-width:67ch}
+.intro{font-size:1.08rem}button{border:1px solid #93afa4;background:white;border-radius:.65rem;padding:.7rem 1rem;cursor:pointer;font:650 1rem/1.25 system-ui;color:inherit;min-height:2.85rem}
+button:focus-visible,summary:focus-visible{outline:3px solid #ce5806;outline-offset:3px}button:hover{background:#e2fbea}button:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:#0b5b46;border-color:#0b5b46}.primary:hover{background:#073f32}
+.tools{justify-content:flex-start;margin:1.5rem 0 .75rem}.small,footer,details{font-size:.94rem}
+.sample{color:#4d625b;min-height:1.55rem}
+.panel{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:1.25rem;background:white;overflow:hidden;margin:1rem 0 1.2rem}
+.panel>div{padding:clamp(1.15rem,3vw,1.8rem);min-width:0}
+.label{font-size:.95rem;font-weight:650;display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;justify-content:space-between}
+strong{font-variant-numeric:tabular-nums}meter{display:block;width:100%;height:1.15rem;accent-color:#147357}
+.sub{font-size:.92rem;color:#486359;margin:.12rem 0 1.15rem}
+.dark{color:white;background:#103e34}.dark[data-tone=bad]{background:#683316}.dark p{margin-top:.8rem}
+#source{font:700 .88rem/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:.7rem}
+.dark[data-tone=bad] #source{color:#ffdcad}#longest{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+details{padding:1rem 0;border-top:1px solid var(--line)}summary{font-weight:680;cursor:pointer}details p{margin:.75rem 0}
+footer{padding-top:1.2rem;border-top:1px solid var(--line)}.clear{border:0;background:transparent;text-decoration:underline;text-underline-offset:.2rem}
+@media(max-width:44rem){.panel{grid-template-columns:1fr}.tools button{flex-grow:1}}
+</style>
+</head>
+<body>
+<header><span class="brand"><b>{✓}</b>CheDataCheck</span><button id="lang" type="button" lang="en">English</button></header>
+<main>
+<h1 id="heading">Will my JSONL fit?</h1>
+<p class="intro" id="intro"></p>
+<div class="tools">
+<button id="choose" type="button" class="primary" disabled>Choose .jsonl</button>
+<input type="file" id="file" accept=".jsonl" hidden disabled>
+<button id="short" type="button" disabled>3 rows</button>
+<button id="edge" type="button" disabled>100,000 rows + LF</button>
+</div>
+<noscript>This offline tool needs JavaScript. Dieses lokale Werkzeug benötigt JavaScript.</noscript>
+<p id="scope" class="sample small"></p>
+<div class="panel">
+<div>
+<div class="label"><label for="bytes" id="sizeLabel"></label><strong id="sizeN">—</strong></div>
+<meter id="bytes" min="0" max="16777216" value="0"></meter>
+<p class="sub" id="byteHint"></p>
+<div class="label"><label for="lines" id="lineLabel"></label><strong id="lineN">—</strong></div>
+<meter id="lines" min="0" max="100000" value="0"></meter>
+<p class="sub" id="lineHint"></p>
+<p id="last" class="small"></p>
+<p id="longest" class="small"></p>
+</div>
+<div class="dark" id="result" role="status" aria-atomic="true">
+<div id="source"></div>
+<h2 id="verdict"></h2>
+<p id="why"></p>
+</div>
+</div>
+<details open><summary id="math"></summary><p id="method"></p></details>
+<details><summary id="privacy"></summary><p id="limits"></p></details>
+</main>
+<footer><span id="release">Codex JSONL · Size check 1.0</span><button id="clear" class="clear" type="button" disabled>Clear</button></footer>
+<script>
+'use strict';
+const CAP=16777216, LIMIT=100000;
+function sizeStatus(size) {
+  if (!Number.isSafeInteger(size) || size<0) return 'unreadable';
+  if (!size) return 'empty';
+  if (size>CAP) return 'tooBig';
+  return 'reading';
+}
+async function inspect(file,valid) {
+  const size=file.size, initial=sizeStatus(size);
+  if(initial!=='reading')return {size,state:initial};
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  let breaks=0,tail=false,width=0,widest=0,previous=-1,hasData=false;
+  for(let offset=0;offset<size;offset+=65536){
+    if(!valid())return null;
+    const end=Math.min(offset+65536,size);
+    const bytes=new Uint8Array(await file.slice(offset,end).arrayBuffer());
+    if(!valid())return null;
+    if(bytes.length!==end-offset)return {size,state:'unreadable'};
+    try{
+      const text=decoder.decode(bytes,{stream:end!==size});
+      if(!hasData && /\S/u.test(text))hasData=true;
+    }catch{return {size,state:'badEncoding'}}
+    for(const byte of bytes){
+      if(byte===10){
+        breaks++;
+        widest=Math.max(widest,width-(previous===13?1:0));
+        width=0;
+      }else width++;
+      previous=byte;
+    }
+  }
+  tail=previous===10;
+  widest=Math.max(widest,width);
+  const slots=breaks+1;
+  return {size,slots,tail,widest,state:slots>LIMIT?'tooMany':!hasData?'blank':'fits'};
+}
+const offline=location.protocol==='file:';
+const el=id=>document.getElementById(id);
+let de=!/^en\b/i.test(navigator.language||''),rev=0,view={state:'idle'},source='none';
+const t=(en,ger)=>de?ger:en;
+const num=x=>x.toLocaleString(de?'de-DE':'en-US');
+function draw(){
+  const {size,slots,state,tail,widest}=view;
+  const msg={
+    idle:[t('Start with a sample','Mit einem Beispiel starten'),t('Try the second sample to see why a file with exactly 100,000 records can exceed the limit.','Am zweiten Beispiel sehen Sie, warum schon genau 100.000 Datensätze zu viel sein können.')],
+    reading:[t('Checking locally…','Lokale Prüfung läuft…'),t('Only the counts will appear here.','Hier erscheinen nur Messwerte.')],
+    wrong:[t('Choose a .jsonl file','Eine .jsonl-Datei auswählen'),t('Use an uncompressed session copy. Renaming a ZIP does not convert it.','Nehmen Sie eine entpackte Sitzungskopie. Das Umbenennen einer ZIP-Datei wandelt sie nicht um.')],
+    tooBig:[t('Over 16 MiB','Größer als 16 MiB'),t('Only the size was checked. Select a smaller session containing the complete turn. Keep the original unchanged.','Nur die Größe wurde geprüft. Wählen Sie eine kleinere Sitzung mit dem vollständigen Schritt. Lassen Sie das Original unverändert.')],
+    empty:[t('Empty file','Leere Datei'),t('Check the export and select a non-empty copy.','Prüfen Sie den Export und wählen Sie eine Kopie mit Inhalt.')],
+    blank:[t('No records found','Keine Datensätze gefunden'),t('This UTF-8 file contains only spacing or a byte order mark.','Diese UTF-8-Datei enthält nur Leerraum oder eine Byte-Reihenfolge-Markierung.')],
+    unreadable:[t('Could not read the file','Datei nicht lesbar'),t('Try a local copy with read access in a current browser.','Probieren Sie eine lesbare lokale Kopie in einem aktuellen Browser.')],
+    badEncoding:[t('Invalid UTF-8','Ungültiges UTF-8'),t('Check the encoding of the export. Line counts are withheld.','Prüfen Sie die Kodierung des Exports. Es wird keine Zeilenzahl angezeigt.')],
+    tooMany:[t('Over the line limit','Zeilenlimit überschritten'),tail&&slots===100001?t('The final line break adds an empty slot. The converter counts 100,001. Check a copy without that final separator before conversion.','Der letzte Umbruch fügt ein leeres Feld hinzu. Der Konverter zählt 100.001. Prüfen Sie eine Kopie ohne diesen letzten Umbruch vor der Umwandlung.'):t('Select a shorter session that still contains the full start, context and end of the turn. Keep the original.','Wählen Sie eine kürzere Sitzung, die Start, Kontext und Ende des Schritts vollständig enthält. Bewahren Sie das Original auf.')],
+    fits:[t('Within both limits','Beide Grenzen eingehalten'),t('The bytes decode as UTF-8. Check the event types and turn IDs separately. This does not confirm valid JSON or a successful run.','Die Bytes lassen sich als UTF-8 lesen. Prüfen Sie Ereignisse und Schritt-IDs separat. Gültiges JSON und der Erfolg eines Laufs sind damit noch offen.')]
+  };
+  document.documentElement.lang=de?'de':'en';
+  el('lang').textContent=t('Deutsch','English');
+  el('lang').lang=de?'en':'de';
+  el('heading').textContent=t('Will my JSONL fit?','Passt meine JSONL-Datei?');
+  el('intro').textContent=t('Check the size and line limits of the free Codex JSONL converter v1.0. No prompts, file names or log lines appear in the report.','Prüfen Sie Größe und Zeilenlimit für den kostenlosen Codex-JSONL-Konverter v1.0. Der Bericht zeigt weder Anweisungen noch Dateinamen oder Protokollzeilen.');
+  el('scope').textContent=offline?t('Select one local copy or try a sample. Files over 16 MiB are not opened.','Wählen Sie eine lokale Kopie oder ein Beispiel. Dateien über 16 MiB werden nicht eingelesen.'):t('Sample mode. Open the extracted HTML file locally to check your own copy.','Beispielmodus. Öffnen Sie die entpackte HTML-Datei lokal, um eine eigene Kopie zu prüfen.');
+  el('choose').textContent=t('Choose .jsonl','Datei wählen');
+  el('short').textContent=t('Sample · 3 rows','Beispiel · 3 Zeilen');
+  el('edge').textContent=t('Sample · 100,000 rows + LF','Beispiel · 100.000 Zeilen + LF');
+  el('sizeLabel').textContent=t('File size','Dateigröße');
+  el('sizeN').textContent=Number.isSafeInteger(size)?num(size)+(de?' Byte':' bytes'):'—';
+  el('lineLabel').textContent=t('Lines counted by v1.0','Zeilenzahl nach v1.0');
+  el('lineN').textContent=slots?num(slots):'—';
+  el('bytes').value=Math.min(size||0,CAP);
+  el('lines').value=Math.min(slots||0,LIMIT);
+  el('byteHint').textContent=t('Maximum ','Maximal ')+num(CAP)+t(' bytes (16 MiB)',' Byte (16 MiB)');
+  el('lineHint').textContent=t('Maximum 100,000 including blank lines','Maximal 100.000 inklusive Leerzeilen');
+  el('last').textContent=t('Final line break · ','Umbruch am Dateiende · ')+(slots?(tail?t('yes','ja'):t('no','nein')):'—');
+  el('longest').textContent=t('Longest line without LF or CRLF · ','Längste Zeile ohne LF oder CRLF · ')+(slots?num(widest)+t(' bytes',' Byte'):'—');
+  el('source').textContent=source==='sample'?t('Fictional sample','Fiktives Beispiel'):source==='local'?t('Local file','Lokale Datei'):t('Size check','Größenprüfung');
+  el('result').dataset.tone=['fits','idle','reading'].includes(state)?'normal':'bad';
+  el('verdict').textContent=msg[state][0];
+  el('why').textContent=msg[state][1];
+  el('math').textContent=t('Why does the last line break count?','Warum zählt der letzte Umbruch mit?');
+  el('method').textContent=t('Version 1.0 splits the text at every LF and counts the pieces before it skips blanks. Both LF and CRLF add one piece. A file ending in LF has an extra empty piece. Soft wrapping on screen has no effect.','Version 1.0 trennt den Text bei jedem LF und zählt die Teile, bevor sie leere Zeilen überspringt. LF und CRLF fügen je einen Teil hinzu. Endet die Datei mit LF, bleibt ein leerer Teil übrig. Automatische Umbrüche am Bildschirm zählen nicht.');
+  el('privacy').textContent=t('What stays private? What is still unknown?','Was bleibt privat und was ist noch offen?');
+  el('limits').textContent=t('This file runs offline and reads up to 64 KiB at a time. It does not send, save or change your file. It checks UTF-8, bytes and line breaks only. No JSON parsing, turn count, output validation or token estimate. The converter also limits distinct turn IDs to 5,000.','Diese Datei läuft offline und liest jeweils höchstens 64 KiB. Sie versendet, speichert und verändert Ihre Datei nicht. Geprüft werden UTF-8, Bytes und Zeilenumbrüche. JSON, Anzahl der Schritte, Ergebnisse und Tokenverbrauch bleiben offen. Der Konverter erlaubt höchstens 5.000 verschiedene Schritt-IDs.');
+  el('clear').textContent=t('Clear result','Ergebnis löschen');
+}
+async function load(file,origin){
+  const n=++rev;
+  source=origin;
+  view={state:'reading'};draw();
+  try{
+    const next=await inspect(file,()=>rev===n);
+    if(n===rev&&next){view=next;draw()}
+  }catch{if(n===rev){view={state:'unreadable'};draw()}}
+}
+function clearResult(){
+  rev++;source='none';view={state:'idle'};el('file').value='';draw();
+}
+el('lang').onclick=()=>{de=!de;draw()};
+el('short').onclick=()=>load(new Blob(['{"n":1}\n{"n":2}\n{"n":3}']),'sample');
+el('edge').onclick=()=>load(new Blob(['{"n":1}\n'.repeat(100000)]),'sample');
+el('clear').onclick=clearResult;
+for(const key of ['short','edge','clear'])el(key).disabled=false;
+if(offline){
+  el('file').disabled=false;
+  el('choose').disabled=false;
+  el('choose').onclick=()=>el('file').click();
+  el('file').onchange=()=>{
+    const file=el('file').files[0];
+    el('file').value='';
+    if(!file)return;
+    if(!/\.jsonl$/i.test(file.name)){rev++;source='local';view={state:'wrong'};draw();return}
+    return load(file,'local');
+  };
+}
+window.addEventListener('pagehide',clearResult);
+draw();
+</script>
+</body>
+</html>
